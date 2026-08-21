@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Hub académico de Jonathan M. — profesor de español y francés. Clases 1 a 1, metodologías activas y recursos didácticos. Inscripciones por WhatsApp.">
+    <meta name="theme-color" content="#F5EEDF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#221A14" media="(prefers-color-scheme: dark)">
+    <title>Jonathan M. — Hub de Profesor de Idiomas</title>
+
+    <!-- Google Fonts (solo pesos usados) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos: sprite SVG embebido (ver <body>) — sin CDN -->
+
+    <style>
+        :root {
+            /* Warm Editorial Palette (Light / Paper Mode) */
+            --paper: #F5EEDF;
+            --parch: #EDE2C9;
+            --ink: #191410;
+            --soot: #221A14;
+            --cream: #F2E9D6;
+
+            /* Category Accents (Dark on light) */
+            --crimson: #C2391E;
+            --viridian: #0E5B4F;
+            --gold: #9C6A0B;
+
+            /* Dark Chapter Variants */
+            --crimson-bright: #FF7457;
+            --viridian-bright: #54C7AB;
+            --gold-bright: #E5B04C;
+            --accent-b-bright: var(--crimson-bright);
+
+            /* Dynamic Variables */
+            --bg-main: var(--paper);
+            --bg-surface: var(--parch);
+            --text-main: var(--ink);
+            --text-muted: rgba(25, 20, 16, 0.68);
+            --border-hairline: rgba(25, 20, 16, 0.12);
+            --accent-a: var(--viridian);
+            --accent-b: var(--crimson);
+            --accent-c: var(--gold);
+
+            /* Typography tokens */
+            --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+            --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+            --shadow-subtle: 0 18px 40px -30px rgba(25, 20, 16, 0.35);
+            --radius-card: 16px;
+
+            color-scheme: light;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: var(--soot);
+            --bg-surface: #1B140F;
+            --text-main: var(--cream);
+            --text-muted: rgba(242, 233, 214, 0.65);
+            --border-hairline: rgba(242, 233, 214, 0.14);
+            --accent-a: var(--viridian-bright);
+            --accent-b: var(--crimson-bright);
+            --accent-c: var(--gold-bright);
+            --shadow-subtle: 0 18px 40px -25px rgba(0, 0, 0, 0.65);
+            color-scheme: dark;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(4rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            display: flex;
+            justify-content: center;
+            position: relative;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Iconos SVG inline (sprite Font Awesome 6.4.0) */
+        .ic {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            display: inline-block;
+            flex-shrink: 0;
+            vertical-align: -0.125em;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Renderizado perezoso de secciones por debajo del pliegue */
+        section {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 500px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+        }
+
+        .chapter-tag {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-b);
+            font-weight: 600;
+        }
+
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-main);
+            padding: 0.4rem 0.85rem;
+            border-radius: 50px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-b);
+            color: var(--accent-b);
+        }
+
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        .hero-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-subtle);
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 1px solid var(--border-hairline);
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .avatar-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-hairline);
+            padding: 4px;
+            background: var(--bg-main);
+            filter: grayscale(15%) contrast(105%);
+        }
+
+        .badge-lic {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: var(--accent-a);
+            color: var(--paper);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            border: 2px solid var(--bg-surface);
+        }
+
+        .hero-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent-b);
+        }
+
+        .hero-sub {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-a);
+            font-weight: 600;
+        }
+
+        .hero-bio {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            max-width: 620px;
+            line-height: 1.6;
+        }
+
+        .hero-bio em.font-display {
+            font-family: var(--font-display);
+            font-style: italic;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .pill {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-main);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .dot-viridian { background-color: var(--accent-a); }
+        .dot-crimson { background-color: var(--accent-b); }
+        .dot-gold { background-color: var(--accent-c); }
+
+        .stat-strip {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .stat-cell {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--text-main);
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        .marquee-wrapper {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            background: var(--soot);
+            color: var(--cream);
+            padding: 0.85rem 0;
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: marquee 38s linear infinite;
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding-right: 2rem;
+        }
+
+        .marquee-item span.mono {
+            font-family: var(--font-mono);
+            font-style: normal;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-b);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .section-header-editorial {
+            position: relative;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .ghost-num {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 0.8;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--border-hairline);
+            user-select: none;
+        }
+
+        .ghost-num-dark {
+            -webkit-text-stroke: 1px rgba(242, 233, 214, 0.25);
+        }
+
+        .section-title-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-overline {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-b);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-overline::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-b);
+            opacity: 0.5;
+        }
+
+        .section-main-heading {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.25rem;
+        }
+
+        .card-editorial {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            padding: 1.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .card-editorial:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-b);
+        }
+
+        .card-editorial:active {
+            transform: scale(0.98);
+        }
+
+        .card-editorial:focus-visible {
+            outline: 2px solid var(--accent-b);
+            outline-offset: 3px;
+        }
+
+        .card-whatsapp-ed,
+        .card-calendar-ed,
+        .card-proposal-ed {
+            grid-column: span 12;
+        }
+
+        .card-whatsapp-ed { border-left: 3px solid var(--accent-a); }
+        .card-calendar-ed { border-left: 3px solid var(--accent-c); }
+        .card-proposal-ed { border-left: 3px solid var(--accent-b); }
+
+        .card-top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-category-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        .arrow-icon-editorial {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .card-editorial:hover .arrow-icon-editorial {
+            transform: translateX(5px);
+            color: var(--accent-b);
+        }
+
+        .card-heading-ed {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .card-subtext-ed {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .ledger-container {
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .ledger-row {
+            display: grid;
+            grid-template-columns: 48px 1fr auto;
+            align-items: center;
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border-hairline);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+            position: relative;
+        }
+
+        .ledger-row:last-child {
+            border-bottom: none;
+        }
+
+        .ledger-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: transparent;
+            transition: background-color 0.25s ease;
+        }
+
+        .ledger-row.yt:hover::before, .ledger-row.yt:active::before { background-color: var(--accent-b); }
+        .ledger-row.ig:hover::before, .ledger-row.ig:active::before { background-color: var(--accent-a); }
+        .ledger-row.tk:hover::before, .ledger-row.tk:active::before { background-color: var(--accent-c); }
+
+        .ledger-row:hover {
+            background-color: var(--bg-main);
+        }
+
+        .ledger-row:active {
+            background-color: var(--bg-main);
+            transform: scale(0.98);
+        }
+
+        .ledger-icon {
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .ledger-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ledger-handle {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.02rem;
+        }
+
+        .ledger-platform {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        .ledger-arrow {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .ledger-row:hover .ledger-arrow {
+            transform: translateX(4px);
+            color: var(--accent-b);
+        }
+
+        .chapter-dark-section {
+            background-color: var(--soot);
+            color: var(--cream);
+            border: 1px solid rgba(242, 233, 214, 0.15);
+            border-radius: var(--radius-card);
+            padding: 2.5rem 2rem;
+            position: relative;
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+        }
+
+        .chapter-dark-section .section-overline {
+            color: var(--accent-b-bright);
+        }
+
+        .chapter-dark-section .section-overline::after {
+            background-color: var(--accent-b-bright);
+        }
+
+        .chapter-dark-section .section-main-heading {
+            color: var(--cream);
+        }
+
+        .chapter-dark-section .section-header-editorial {
+            margin-top: 0;
+        }
+
+        .form-intro {
+            color: rgba(242, 233, 214, 0.8);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-grid-ed {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group-ed {
+            grid-column: span 12;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label-ed {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(242, 233, 214, 0.75);
+        }
+
+        .form-input-ed, .form-select-ed, .form-textarea-ed {
+            width: 100%;
+            background-color: rgba(25, 20, 16, 0.6);
+            border: 1px solid rgba(242, 233, 214, 0.2);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            color: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .form-input-ed:focus, .form-select-ed:focus, .form-textarea-ed:focus {
+            border-color: var(--crimson-bright);
+            box-shadow: 0 0 0 3px rgba(255, 116, 87, 0.15);
+        }
+
+        .btn-editorial-submit {
+            grid-column: span 12;
+            background: var(--crimson-bright);
+            color: var(--soot);
+            border: none;
+            border-radius: 8px;
+            padding: 1.1rem 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.25s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-editorial-submit:hover {
+            background: #ffffff;
+            color: var(--soot);
+            transform: translateY(-2px);
+        }
+
+        .btn-editorial-submit:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(25, 20, 16, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card-editorial {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            width: 100%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: var(--text-main);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--accent-b);
+            color: var(--accent-b);
+        }
+
+        .modal-overline {
+            margin-bottom: 1rem;
+        }
+
+        .modal-heading {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-lead {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .proposal-block {
+            border-left: 2px solid var(--accent-a);
+            padding-left: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .proposal-block h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .proposal-block p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .proposal-block--crimson { border-left-color: var(--accent-b); }
+        .proposal-block--gold { border-left-color: var(--accent-c); }
+
+        .toast-ed {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--soot);
+            color: var(--cream);
+            border: 1px solid rgba(242, 233, 214, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast-ed.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .faq-btn {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-btn:focus-visible {
+            outline: 2px solid var(--accent-b);
+            outline-offset: -2px;
+        }
+
+        .faq-icon {
+            color: var(--accent-b);
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .faq-content p {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-card {
+            grid-column: span 12;
+            cursor: default;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.4rem;
+            color: var(--accent-c);
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .testimonial-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-top: 1px solid var(--border-hairline);
+            padding-top: 1rem;
+        }
+
+        .avatar-initials {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .testimonial-role {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        footer.editorial-footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-watermark {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-style: italic;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--border-hairline);
+            line-height: 0.9;
+            user-select: none;
+        }
+
+        .footer-credits {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--text-muted);
+        }
+
+        .footer-mail {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-hairline);
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        @media (min-width: 640px) {
+            .stat-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stat-cell {
+                border-bottom: none;
+                border-right: 1px solid var(--border-hairline);
+            }
+
+            .stat-cell:last-child {
+                border-right: none;
+            }
+
+            .form-group-ed.half {
+                grid-column: span 6;
+            }
+
+            .modal-card-editorial {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-card {
+                grid-template-columns: 160px 1fr;
+                padding: 3rem 2.5rem;
+                align-items: center;
+                gap: 2.5rem;
+            }
+
+            .card-whatsapp-ed,
+            .card-calendar-ed {
+                grid-column: span 6;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sprite de iconos (Font Awesome 6.4.0 embebido) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol>
+        <symbol id="i-graduation" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol>
+        <symbol id="i-arrow-long" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 512 512"><path d="M344 0H488c13.3 0 24 10.7 24 24V168c0 9.7-5.8 18.5-14.8 22.2s-19.3 1.7-26.2-5.2l-39-39-87 87c-9.4 9.4-24.6 9.4-33.9 0l-32-32c-9.4-9.4-9.4-24.6 0-33.9l87-87L327 41c-6.9-6.9-8.9-17.2-5.2-26.2S334.3 0 344 0zM168 512H24c-13.3 0-24-10.7-24-24V344c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2l39 39 87-87c9.4-9.4 24.6-9.4 33.9 0l32 32c9.4 9.4 9.4 24.6 0 33.9l-87 87 39 39c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8z"/></symbol>
+        <symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 448 512"><path d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></symbol>
+        <symbol id="i-spinner" viewBox="0 0 512 512"><path d="M222.7 32.1c5 16.9-4.6 34.8-21.5 39.8C121.8 95.6 64 169.1 64 256c0 106 86 192 192 192s192-86 192-192c0-86.9-57.8-160.4-137.1-184.1c-16.9-5-26.6-22.9-21.5-39.8s22.9-26.6 39.8-21.5C434.9 42.1 512 140 512 256c0 141.4-114.6 256-256 256S0 397.4 0 256C0 140 77.1 42.1 182.9 10.6c16.9-5 34.8 4.6 39.8 21.5z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+        <symbol id="i-tiktok" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+    </svg>
+
+    <!-- Film Grain Texture Overlay -->
+    <div class="film-grain"></div>
+
+    <div class="container">
+
+        <nav class="top-bar">
+            <div class="chapter-tag">
+                § 01 · HUB ACADÉMICO DE IDIOMAS
+            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar tema">
+                <svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg>
+                <span id="themeBtnText">Capítulo Oscuro</span>
+            </button>
+        </nav>
+
+        <header class="hero-card">
+            <div class="avatar-container">
+                <span class="avatar-fallback" aria-hidden="true">JM</span>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Jonathan M." class="avatar-img" width="140" height="140" decoding="async">
+                <div class="badge-lic" title="Licenciado en Educación">
+                    <svg class="ic" aria-hidden="true"><use href="#i-graduation"></use></svg>
+                </div>
+            </div>
+
+            <div class="hero-details">
+                <span class="hero-sub">Pedagogía & Didáctica Aplicada</span>
+                <h1 class="hero-title">Jonathan M. <em>«Idiomas»</em></h1>
+                <p class="hero-bio">
+                    Profesor de <em class="font-display">Español</em> y <em class="font-display">Francés</em>. Licenciado en Educación especializado en metodologías activas y aprendizaje conversacional estructurado.
+                </p>
+
+                <div class="category-pills">
+                    <span class="pill"><span class="dot dot-viridian"></span> Lic. en Educación</span>
+                    <span class="pill"><span class="dot dot-crimson"></span> Español & Francés</span>
+                    <span class="pill"><span class="dot dot-gold"></span> Modalidad 1 a 1</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="stat-strip">
+            <div class="stat-cell">
+                <span class="stat-number">§ 01</span>
+                <span class="stat-label">Licenciatura en Educación</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-number">2 Idiomas</span>
+                <span class="stat-label">Español · Francés</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Adaptabilidad de Horarios</span>
+            </div>
+        </div>
+
+        <div class="marquee-wrapper">
+            <div class="marquee-content">
+                <div class="marquee-item">
+                    <span>Español conversacional y profesional</span>
+                    <span class="mono">† Metodología Activa</span>
+                </div>
+                <div class="marquee-item">
+                    <span>Francés estructurado desde cero a avanzado</span>
+                    <span class="mono">· Lic. en Educación</span>
+                </div>
+                <div class="marquee-item">
+                    <span>Clases personalizadas y enfoque didáctico</span>
+                    <span class="mono">« Idiomas Web »</span>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-header-editorial">
+                <div class="ghost-num">02</div>
+                <div class="section-title-text">
+                    <span class="section-overline">§ 02 · Accesos Directos</span>
+                    <h2 class="section-main-heading">Coordinación & Reservas</h2>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- WhatsApp Direct Link -->
+                <a href="https://wa.me/553299092071?text=Hola%20Jonathan!%20Quiero%20solicitar%20informaci%C3%B3n%20sobre%20las%20clases%20de%20idiomas." target="_blank" rel="noopener" class="card-editorial card-whatsapp-ed">
+                    <div class="card-top-line">
+                        <span class="card-category-tag">Atención Inmediata</span>
+                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-arrow-long"></use></svg>
+                    </div>
+                    <div>
+                        <h3 class="card-heading-ed">Contacto Directo por WhatsApp</h3>
+                        <p class="card-subtext-ed">Envíame un mensaje al (+55 32 99092-071) para consultas rápidas, disponibilidad o dudas particulares.</p>
+                    </div>
+                </a>
+
+                <!-- Schedule Picker -->
+                <a href="https://calendly.com" target="_blank" rel="noopener" class="card-editorial card-calendar-ed">
+                    <div class="card-top-line">
+                        <span class="card-category-tag">Agenda Digital</span>
+                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-arrow-long"></use></svg>
+                    </div>
+                    <div>
+                        <h3 class="card-heading-ed">Seleccionador de Horarios</h3>
+                        <p class="card-subtext-ed">Consulta el calendario interactivo e inscríbete en el turno semanal que mejor se ajuste a tu zona horaria.</p>
+                    </div>
+                </a>
+
+                <!-- Class Proposal Modal Trigger -->
+                <div class="card-editorial card-proposal-ed" id="openProposalBtn" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="proposalModal">
+                    <div class="card-top-line">
+                        <span class="card-category-tag">Plan Académico</span>
+                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-expand"></use></svg>
+                    </div>
+                    <div>
+                        <h3 class="card-heading-ed">Propuesta Pedagógica & Metodología</h3>
+                        <p class="card-subtext-ed">Despliega los fundamentos pedagógicos, modalidades de trabajo 1 a 1 y recursos didácticos incluidos.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header-editorial">
+                <div class="ghost-num">03</div>
+                <div class="section-title-text">
+                    <span class="section-overline">§ 03 · Canales Digitales</span>
+                    <h2 class="section-main-heading">Contenido & Publicaciones</h2>
+                </div>
+            </div>
+
+            <div class="ledger-container">
+                <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" class="ledger-row yt">
+                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-youtube"></use></svg>
+                    <div class="ledger-meta">
+                        <span class="ledger-handle">@idiomasweb</span>
+                        <span class="ledger-platform">YouTube · Clases y Lecciones</span>
+                    </div>
+                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+
+                <a href="https://www.instagram.com/idiomaswebespanol" target="_blank" rel="noopener" class="ledger-row ig">
+                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
+                    <div class="ledger-meta">
+                        <span class="ledger-handle">@idiomaswebespanol</span>
+                        <span class="ledger-platform">Instagram · Vocabulario y Tips</span>
+                    </div>
+                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" class="ledger-row tk">
+                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-tiktok"></use></svg>
+                    <div class="ledger-meta">
+                        <span class="ledger-handle">@idiomaswebesp</span>
+                        <span class="ledger-platform">TikTok · Píldoras Lingüísticas</span>
+                    </div>
+                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header-editorial">
+                <div class="ghost-num">04</div>
+                <div class="section-title-text">
+                    <span class="section-overline">§ 04 · Experiencias Reales</span>
+                    <h2 class="section-main-heading">Lo que dicen mis alumnos</h2>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Testimonio 1 -->
+                <div class="card-editorial testimonial-card">
+                    <div class="stars">
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    </div>
+                    <p class="testimonial-quote">
+                        «Jonathan no solo enseña el idioma, te enseña a pensar en él. Su metodología estructurada me ayudó a aprobar mi examen DELE B2 en solo 4 meses. Su paciencia es infinita.»
+                    </p>
+                    <div class="testimonial-meta">
+                        <div class="avatar-initials">SB</div>
+                        <div>
+                            <p class="testimonial-name">Sarah B.</p>
+                            <p class="testimonial-role">Estudiante de Español</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="card-editorial testimonial-card">
+                    <div class="stars">
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    </div>
+                    <p class="testimonial-quote">
+                        «Las clases de francés son súper dinámicas. A diferencia de otras academias, con él hablas desde el día uno. Excelente profesional con verdadera vocación docente.»
+                    </p>
+                    <div class="testimonial-meta">
+                        <div class="avatar-initials">MR</div>
+                        <div>
+                            <p class="testimonial-name">Miguel R.</p>
+                            <p class="testimonial-role">Estudiante de Francés</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header-editorial">
+                <div class="ghost-num">05</div>
+                <div class="section-title-text">
+                    <span class="section-overline">§ 05 · Centro de Ayuda</span>
+                    <h2 class="section-main-heading">Preguntas Frecuentes</h2>
+                </div>
+            </div>
+
+            <div class="faq-list">
+
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false" aria-controls="faqContent1">
+                        <span>¿Qué plataforma usas para las clases?</span>
+                        <svg class="ic faq-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    </button>
+                    <div class="faq-content" id="faqContent1">
+                        <p>
+                            Principalmente utilizo <strong>Google Meet</strong> o <strong>Zoom</strong>, dependiendo de tu preferencia. Ambas permiten compartir pantalla, audio de alta calidad y usar pizarras interactivas para una clase sumamente dinámica.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false" aria-controls="faqContent2">
+                        <span>¿Cómo funcionan los pagos y paquetes?</span>
+                        <svg class="ic faq-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    </button>
+                    <div class="faq-content" id="faqContent2">
+                        <p>
+                            Puedes abonar clase por clase, pero recomiendo adquirir un <strong>paquete de 4 u 8 clases mensuales</strong> ya que incluye un descuento preferencial. Acepto pagos internacionales a través de PayPal, Wise o transferencia bancaria directa (ej. Pix en Brasil).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false" aria-controls="faqContent3">
+                        <span>¿Cuál es la política de cancelación?</span>
+                        <svg class="ic faq-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    </button>
+                    <div class="faq-content" id="faqContent3">
+                        <p>
+                            Entiendo que surgen imprevistos. Puedes reprogramar o cancelar una clase sin costo si me avisas con un mínimo de <strong>24 horas de antelación</strong>. De lo contrario, la clase se considerará impartida para respetar el espacio en la agenda.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="chapter-dark-section" id="inscripcionSection">
+            <div class="section-header-editorial">
+                <div class="ghost-num ghost-num-dark">06</div>
+                <div class="section-title-text">
+                    <span class="section-overline">§ 06 · Onboarding</span>
+                    <h2 class="section-main-heading">Formulario de Inscripción</h2>
+                </div>
+            </div>
+
+            <p class="form-intro">
+                Completa tus datos y la solicitud se procesará como un mensaje directo a mi WhatsApp para coordinar tu primera sesión.
+            </p>
+
+            <form id="enrollmentForm" class="form-grid-ed">
+                <div class="form-group-ed half">
+                    <label class="form-label-ed" for="nombreInput">Nombre Completo</label>
+                    <input type="text" id="nombreInput" class="form-input-ed" placeholder="Ej. Ana García" autocomplete="name" required>
+                </div>
+
+                <div class="form-group-ed half">
+                    <label class="form-label-ed" for="emailInput">Correo Electrónico</label>
+                    <input type="email" id="emailInput" class="form-input-ed" placeholder="ana@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group-ed half">
+                    <label class="form-label-ed" for="idiomaSelect">Idioma Solicitado</label>
+                    <select id="idiomaSelect" class="form-select-ed" required>
+                        <option value="" disabled selected>Selecciona idioma</option>
+                        <option value="Español">Español</option>
+                        <option value="Francés">Francés</option>
+                        <option value="Ambos">Ambos Idiomas</option>
+                    </select>
+                </div>
+
+                <div class="form-group-ed half">
+                    <label class="form-label-ed" for="nivelSelect">Nivel Aproximado</label>
+                    <select id="nivelSelect" class="form-select-ed" required>
+                        <option value="Básico (A1-A2)">Básico (A1 - A2)</option>
+                        <option value="Intermedio (B1-B2)">Intermedio (B1 - B2)</option>
+                        <option value="Avanzado (C1-C2)">Avanzado (C1 - C2)</option>
+                    </select>
+                </div>
+
+                <div class="form-group-ed">
+                    <label class="form-label-ed" for="mensajeText">Objetivos Principales (Opcional)</label>
+                    <textarea id="mensajeText" class="form-textarea-ed" rows="3" placeholder="Ej. Preparar examen B2, viaje de turismo, negocios..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-editorial-submit">
+                    Solicitar Inscripción <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+                </button>
+            </form>
+        </section>
+
+        <footer class="editorial-footer">
+            <div class="footer-watermark">
+                Jonathan M.
+            </div>
+            <div class="footer-credits">
+                © 2026 Idiomas Web. Arquitectura Editorial.<br>
+                <a href="mailto:idiomaswebespanol@gmail.com" class="footer-mail">idiomaswebespanol@gmail.com</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal: Propuesta Educativa -->
+    <div class="modal-overlay" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="proposalTitle">
+        <div class="modal-card-editorial">
+            <button class="modal-close-btn" id="closeProposalBtn" aria-label="Cerrar">
+                <svg class="ic" aria-hidden="true"><use href="#i-xmark"></use></svg>
+            </button>
+
+            <div class="section-overline modal-overline">Documento Académico</div>
+            <h2 class="section-main-heading modal-heading" id="proposalTitle">Propuesta Pedagógica</h2>
+
+            <p class="modal-lead">
+                Mi enfoque como Licenciado en Educación se basa en el <strong>aprendizaje activo</strong>. No memorizamos listas; construimos significado a través de la conversación estructurada y escenarios reales.
+            </p>
+
+            <div class="proposal-block">
+                <h4>Método 1-a-1 Adaptativo</h4>
+                <p>Las clases se moldean según tus intereses (negocios, viajes, cultura). Si te gusta el cine, aprenderemos gramática analizando guiones.</p>
+            </div>
+
+            <div class="proposal-block proposal-block--crimson">
+                <h4>Material Didáctico Exclusivo</h4>
+                <p>No necesitas comprar libros. Todo el material (pizarras interactivas, PDFs, ejercicios online) está incluido y diseñado por mí.</p>
+            </div>
+
+            <div class="proposal-block proposal-block--gold">
+                <h4>Estructura de la Clase (60 min)</h4>
+                <p>• 15m: Warm-up conversacional.<br>• 30m: Núcleo estructural (gramática/vocabulario aplicado).<br>• 15m: Role-play y feedback correctivo.</p>
+            </div>
+
+            <button class="btn-editorial-submit btn-block" id="startNowBtn">
+                Comenzar ahora
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-ed" id="toastEd" role="status" aria-live="polite">
+        <svg class="ic fa-spin" aria-hidden="true"><use href="#i-spinner"></use></svg>
+        <span id="toastMsg">Procesando...</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* 1. Theme Toggle (persistente en localStorage + prefers-color-scheme) */
+            var htmlElement = document.documentElement;
+            var themeToggleBtn = document.getElementById('themeToggleBtn');
+            var themeIcon = themeToggleBtn.querySelector('.ic');
+            var themeIconUse = themeIcon.querySelector('use');
+            var themeBtnText = document.getElementById('themeBtnText');
+            var THEME_KEY = 'jm-hub-theme';
+
+            function setTheme(theme) {
+                htmlElement.setAttribute('data-theme', theme);
+                themeIconUse.setAttribute('href', theme === 'dark' ? '#i-sun' : '#i-moon');
+                themeBtnText.textContent = theme === 'dark' ? 'Capítulo Claro' : 'Capítulo Oscuro';
+                try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+            }
+
+            var storedTheme = null;
+            try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setTheme(storedTheme || (prefersDark ? 'dark' : 'light'));
+
+            themeToggleBtn.addEventListener('click', function () {
+                var next = htmlElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                setTheme(next);
+            });
+
+            /* 2. Proposal Modal Controls */
+            var proposalModal = document.getElementById('proposalModal');
+            var openProposalBtn = document.getElementById('openProposalBtn');
+            var closeProposalBtn = document.getElementById('closeProposalBtn');
+            var startNowBtn = document.getElementById('startNowBtn');
+            var lastFocused = null;
+
+            function openModal() {
+                lastFocused = document.activeElement;
+                proposalModal.classList.add('active');
+                closeProposalBtn.focus();
+            }
+
+            function closeModal() {
+                proposalModal.classList.remove('active');
+                if (lastFocused) lastFocused.focus();
+            }
+
+            openProposalBtn.addEventListener('click', openModal);
+            openProposalBtn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal();
+                }
+            });
+            closeProposalBtn.addEventListener('click', closeModal);
+            proposalModal.addEventListener('click', function (e) {
+                if (e.target === proposalModal) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && proposalModal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+            startNowBtn.addEventListener('click', function () {
+                closeModal();
+                document.getElementById('inscripcionSection').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            /* 3. Form Dispatch Action to WhatsApp */
+            var enrollmentForm = document.getElementById('enrollmentForm');
+            var toastEd = document.getElementById('toastEd');
+            var toastMsg = document.getElementById('toastMsg');
+            var toastTimer = null;
+
+            enrollmentForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                var nombre = document.getElementById('nombreInput').value.trim();
+                var email = document.getElementById('emailInput').value.trim();
+                var idioma = document.getElementById('idiomaSelect').value;
+                var nivel = document.getElementById('nivelSelect').value;
+                var mensaje = document.getElementById('mensajeText').value.trim();
+
+                var text = 'Hola Jonathan! Mi nombre es ' + nombre + ' (' + email + '). Deseo inscribirme en clases de ' + idioma + ' (Nivel: ' + nivel + ').' + (mensaje ? ' Objetivos: ' + mensaje : '');
+                var waUrl = 'https://wa.me/553299092071?text=' + encodeURIComponent(text);
+
+                toastMsg.textContent = 'Redirigiendo a WhatsApp con tus datos...';
+                toastEd.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastEd.classList.remove('show');
+                    window.open(waUrl, '_blank', 'noopener');
+                }, 1200);
+            });
+
+            /* 4. FAQ Accordion (acordeón único, con estado ARIA) */
+            var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+
+            function setFaqState(item, open) {
+                var btn = item.querySelector('.faq-btn');
+                var content = item.querySelector('.faq-content');
+                var icon = btn.querySelector('.faq-icon');
+                var iconUse = icon.querySelector('use');
+                content.style.maxHeight = open ? content.scrollHeight + 'px' : '0px';
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                iconUse.setAttribute('href', open ? '#i-minus' : '#i-plus');
+            }
+
+            faqItems.forEach(function (item) {
+                var btn = item.querySelector('.faq-btn');
+                btn.addEventListener('click', function () {
+                    var content = item.querySelector('.faq-content');
+                    var isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                    faqItems.forEach(function (other) { setFaqState(other, false); });
+                    if (!isOpen) setFaqState(item, true);
+                });
+            });
+
+            /* 5. Marquee: duplicar ítems para el loop sin costuras */
+            var marqueeContent = document.querySelector('.marquee-content');
+            var marqueeItems = Array.prototype.slice.call(marqueeContent.children);
+            marqueeItems.forEach(function (item) {
+                var clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                marqueeContent.appendChild(clone);
+            });
+        })();
+    </script>
+</body>
+</html>
