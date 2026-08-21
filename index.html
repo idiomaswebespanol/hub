@@ -11,9 +11,7 @@
     <!-- Google Fonts (solo pesos usados) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Iconos: sprite SVG embebido (ver <body>) — sin CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -24,16 +22,13 @@
             --soot: #221A14;
             --cream: #F2E9D6;
 
-            /* Category Accents (Dark on light) */
+            /* Category Accents */
             --crimson: #C2391E;
             --viridian: #0E5B4F;
             --gold: #9C6A0B;
-
-            /* Dark Chapter Variants */
             --crimson-bright: #FF7457;
             --viridian-bright: #54C7AB;
             --gold-bright: #E5B04C;
-            --accent-b-bright: var(--crimson-bright);
 
             /* Dynamic Variables */
             --bg-main: var(--paper);
@@ -44,14 +39,15 @@
             --accent-a: var(--viridian);
             --accent-b: var(--crimson);
             --accent-c: var(--gold);
+            --on-accent-a: var(--cream);
 
             /* Typography tokens */
             --font-display: "Fraunces", Georgia, "Times New Roman", serif;
             --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
             --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-            --shadow-subtle: 0 18px 40px -30px rgba(25, 20, 16, 0.35);
-            --radius-card: 16px;
+            --shadow-subtle: 0 14px 30px -24px rgba(25, 20, 16, 0.4);
+            --radius-card: 14px;
 
             color-scheme: light;
         }
@@ -65,7 +61,8 @@
             --accent-a: var(--viridian-bright);
             --accent-b: var(--crimson-bright);
             --accent-c: var(--gold-bright);
-            --shadow-subtle: 0 18px 40px -25px rgba(0, 0, 0, 0.65);
+            --on-accent-a: var(--soot);
+            --shadow-subtle: 0 14px 30px -20px rgba(0, 0, 0, 0.65);
             color-scheme: dark;
         }
 
@@ -76,38 +73,21 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-main);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.55;
             min-height: 100vh;
-            padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(4rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            padding: max(0.9rem, env(safe-area-inset-top)) 1rem max(2.5rem, env(safe-area-inset-bottom)) 1rem;
             display: flex;
             justify-content: center;
-            position: relative;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
         }
 
-        /* Film Grain Overlay */
-        .film-grain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 999;
-            opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Iconos SVG inline (sprite Font Awesome 6.4.0) */
         .ic {
             width: 1em;
             height: 1em;
@@ -117,144 +97,113 @@
             vertical-align: -0.125em;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .spin {
-            animation: spin 1s linear infinite;
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; }
 
         .container {
             width: 100%;
-            max-width: 1000px;
+            max-width: 640px;
             display: flex;
             flex-direction: column;
-            gap: 2.5rem;
-            position: relative;
-            z-index: 2;
+            gap: 1.35rem;
         }
 
-        /* Renderizado perezoso de secciones por debajo del pliegue */
-        section {
-            content-visibility: auto;
-            contain-intrinsic-size: auto 500px;
-        }
-
+        /* ---------- Barra superior ---------- */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 0.75rem;
-            padding-bottom: 1rem;
+            padding-bottom: 0.85rem;
             border-bottom: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
         }
 
-        .chapter-tag {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--accent-b);
+        .brand {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
             font-weight: 600;
-        }
-
-        .theme-toggle-btn {
-            background: transparent;
-            border: 1px solid var(--border-hairline);
-            color: var(--text-main);
-            padding: 0.4rem 0.85rem;
-            border-radius: 50px;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.2em;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s ease;
-        }
-
-        .theme-toggle-btn:hover {
-            border-color: var(--accent-b);
             color: var(--accent-b);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .top-actions {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
-            flex-wrap: wrap;
+            gap: 0.5rem;
+            flex-shrink: 0;
         }
 
-        .lang-wrap {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-        }
+        .lang-wrap { position: relative; display: inline-flex; }
 
         .lang-select {
             background: transparent;
             border: 1px solid var(--border-hairline);
             color: var(--text-main);
-            padding: 0.45rem 1.9rem 0.45rem 0.85rem;
+            height: 38px;
+            padding: 0 1.7rem 0 0.8rem;
             border-radius: 50px;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.12em;
             cursor: pointer;
             appearance: none;
             -webkit-appearance: none;
             outline: none;
-            transition: all 0.25s ease;
+            transition: border-color 0.2s ease;
         }
 
-        .lang-select:hover {
-            border-color: var(--accent-b);
-        }
-
-        .lang-select option {
-            background: var(--bg-surface);
-            color: var(--text-main);
-        }
+        .lang-select:hover, .lang-select:focus-visible { border-color: var(--accent-b); }
+        .lang-select option { background: var(--bg-surface); color: var(--text-main); }
 
         .lang-chevron {
             position: absolute;
-            right: 0.65rem;
-            font-size: 0.6rem;
+            right: 0.6rem;
+            font-size: 0.55rem;
             color: var(--accent-b);
             pointer-events: none;
         }
 
-        .theme-toggle-btn:active {
-            transform: scale(0.95);
-        }
-
-        .hero-card {
-            background-color: var(--bg-surface);
+        .icon-btn {
+            background: transparent;
             border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-card);
-            padding: 2rem 1.5rem;
-            box-shadow: var(--shadow-subtle);
-            position: relative;
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-            transition: background-color 0.4s ease, border-color 0.4s ease;
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
-        .avatar-container {
+        .icon-btn:hover, .icon-btn:focus-visible { border-color: var(--accent-b); color: var(--accent-b); outline: none; }
+        .icon-btn:active { transform: scale(0.93); }
+
+        /* ---------- Hero compacto ---------- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hero-head {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+        }
+
+        .avatar {
             position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto;
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
         }
 
         .avatar-fallback {
@@ -264,10 +213,10 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: var(--bg-main);
+            background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             font-family: var(--font-display);
-            font-size: 2.4rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--text-muted);
         }
@@ -280,43 +229,19 @@
             border-radius: 50%;
             object-fit: cover;
             border: 1px solid var(--border-hairline);
-            padding: 4px;
-            background: var(--bg-main);
             filter: grayscale(15%) contrast(105%);
         }
 
-        .badge-lic {
-            position: absolute;
-            bottom: 4px;
-            right: 4px;
-            background: var(--accent-a);
-            color: var(--paper);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            border: 2px solid var(--bg-surface);
-        }
-
-        .hero-details {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .hero-title {
+        .hero-name {
             font-family: var(--font-display);
             font-weight: 900;
-            font-size: clamp(2.4rem, 5vw, 3.8rem);
-            line-height: 1.02;
-            letter-spacing: -0.02em;
+            font-size: 1.62rem;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
             color: var(--text-main);
         }
 
-        .hero-title em {
+        .hero-name em {
             font-style: italic;
             font-weight: 400;
             color: var(--accent-b);
@@ -324,18 +249,18 @@
 
         .hero-sub {
             font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-size: 0.6rem;
             text-transform: uppercase;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.18em;
             color: var(--accent-a);
             font-weight: 600;
+            margin-top: 0.3rem;
         }
 
         .hero-bio {
             color: var(--text-muted);
-            font-size: 1.02rem;
-            max-width: 620px;
-            line-height: 1.6;
+            font-size: 0.88rem;
+            line-height: 1.55;
         }
 
         .hero-bio em.font-display {
@@ -345,601 +270,213 @@
             font-weight: 600;
         }
 
-        .category-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.5rem;
-        }
-
-        .pill {
+        /* ---------- Etiquetas de sección ---------- */
+        .sec-label {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            padding: 0.35rem 0.75rem;
-            border-radius: 50px;
-            border: 1px solid var(--border-hairline);
-            background: var(--bg-main);
-            color: var(--text-main);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-        }
-
-        .dot-viridian { background-color: var(--accent-a); }
-        .dot-crimson { background-color: var(--accent-b); }
-        .dot-gold { background-color: var(--accent-c); }
-
-        .stat-strip {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-card);
-            background: var(--bg-surface);
-            overflow: hidden;
-        }
-
-        .stat-cell {
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .stat-number {
-            font-family: var(--font-display);
-            font-size: 2.2rem;
-            font-weight: 800;
-            line-height: 1;
-            color: var(--text-main);
-        }
-
-        .stat-label {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--text-muted);
-        }
-
-        /* Celda destacada: icono de graduación */
-        .stat-featured {
-            background: color-mix(in srgb, var(--accent-a) 9%, transparent);
-        }
-
-        .stat-icon {
-            font-size: 2.3rem;
-            line-height: 1;
-            color: var(--accent-a);
-        }
-
-        .stat-featured .stat-label {
-            color: var(--accent-a);
+            font-size: 0.62rem;
             font-weight: 600;
-        }
-
-        .marquee-wrapper {
-            width: 100vw;
-            position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw;
-            margin-right: -50vw;
-            overflow: hidden;
-            background: var(--soot);
-            color: var(--cream);
-            padding: 0.85rem 0;
-            border-top: 1px solid var(--border-hairline);
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .marquee-content {
-            display: flex;
-            width: max-content;
-            animation: marquee 38s linear infinite;
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            font-style: italic;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-        }
-
-        .marquee-wrapper:hover .marquee-content {
-            animation-play-state: paused;
-        }
-
-        .marquee-item {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            padding-right: 2rem;
-        }
-
-        .marquee-item span.mono {
-            font-family: var(--font-mono);
-            font-style: normal;
-            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.25em;
-            color: var(--accent-b);
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .section-header-editorial {
-            position: relative;
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-            margin-top: 0.5rem;
-        }
-
-        .ghost-num {
-            font-family: var(--font-display);
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 0.8;
-            color: transparent;
-            -webkit-text-stroke: 1px var(--border-hairline);
-            user-select: none;
-        }
-
-        .ghost-num-dark {
-            -webkit-text-stroke: 1px rgba(242, 233, 214, 0.25);
-        }
-
-        .section-title-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .section-overline {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.22em;
             color: var(--accent-b);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
         }
 
-        .section-overline::after {
+        .sec-label::after {
             content: '';
-            display: inline-block;
-            width: 40px;
+            width: 34px;
             height: 1px;
             background-color: var(--accent-b);
             opacity: 0.5;
+            flex-shrink: 0;
         }
 
-        .section-main-heading {
-            font-family: var(--font-display);
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.01em;
-        }
+        section { display: flex; flex-direction: column; gap: 0.7rem; }
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 1.25rem;
-        }
-
-        .card-editorial {
-            background-color: var(--bg-surface);
+        /* ---------- Listas de botones compactos ---------- */
+        .list {
+            background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             border-radius: var(--radius-card);
-            padding: 1.75rem;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            cursor: pointer;
+            overflow: hidden;
             box-shadow: var(--shadow-subtle);
         }
 
-        .card-editorial:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-b);
-        }
-
-        .card-editorial:active {
-            transform: scale(0.98);
-        }
-
-        .card-editorial:focus-visible {
-            outline: 2px solid var(--accent-b);
-            outline-offset: 3px;
-        }
-
-        .card-whatsapp-ed,
-        .card-calendar-ed,
-        .card-proposal-ed {
-            grid-column: span 12;
-        }
-
-        .card-whatsapp-ed { border-left: 3px solid var(--accent-a); }
-        .card-calendar-ed { border-left: 3px solid var(--accent-c); }
-        .card-proposal-ed { border-left: 3px solid var(--accent-b); }
-
-        .card-top-line {
+        .row {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.25rem;
-        }
-
-        .card-category-tag {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--text-muted);
-        }
-
-        .arrow-icon-editorial {
-            font-size: 1.1rem;
-            color: var(--text-main);
-            transition: transform 0.3s ease, color 0.3s ease;
-        }
-
-        .card-editorial:hover .arrow-icon-editorial {
-            transform: translateX(5px);
-            color: var(--accent-b);
-        }
-
-        .card-heading-ed {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            font-weight: 800;
-            margin-bottom: 0.4rem;
-            line-height: 1.2;
-        }
-
-        .card-subtext-ed {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        .ledger-container {
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-card);
-            background: var(--bg-surface);
-            overflow: hidden;
-        }
-
-        .ledger-row {
-            display: grid;
-            grid-template-columns: 48px 1fr auto;
-            align-items: center;
-            padding: 1.1rem 1.5rem;
+            gap: 0.8rem;
+            width: 100%;
+            min-height: 62px;
+            padding: 0.7rem 0.9rem;
             border-bottom: 1px solid var(--border-hairline);
             text-decoration: none;
             color: var(--text-main);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
-            position: relative;
+            background: transparent;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .ledger-row:last-child {
-            border-bottom: none;
+        .row:last-child { border-bottom: none; }
+        .row:hover { background-color: var(--bg-main); }
+        .row:active { transform: scale(0.985); }
+        .row:focus-visible { outline: 2px solid var(--accent-b); outline-offset: -2px; }
+
+        .chip {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.02rem;
+            flex-shrink: 0;
         }
 
-        .ledger-row::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background-color: transparent;
-            transition: background-color 0.25s ease;
-        }
+        .chip-viridian { background: color-mix(in srgb, var(--viridian) 12%, transparent); color: var(--accent-a); }
+        .chip-crimson  { background: color-mix(in srgb, var(--crimson) 12%, transparent);  color: var(--accent-b); }
+        .chip-gold     { background: color-mix(in srgb, var(--gold) 12%, transparent);     color: var(--accent-c); }
 
-        .ledger-row.yt:hover::before, .ledger-row.yt:active::before { background-color: var(--accent-b); }
-        .ledger-row.ig:hover::before, .ledger-row.ig:active::before { background-color: var(--accent-a); }
-        .ledger-row.tk:hover::before, .ledger-row.tk:active::before { background-color: var(--accent-c); }
-
-        .ledger-row:hover {
-            background-color: var(--bg-main);
-        }
-
-        .ledger-row:active {
-            background-color: var(--bg-main);
-            transform: scale(0.98);
-        }
-
-        .ledger-icon {
-            font-size: 1.25rem;
-            color: var(--text-main);
-        }
-
-        .ledger-meta {
+        .row-body {
+            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
+            gap: 0.12rem;
         }
 
-        .ledger-handle {
-            font-family: var(--font-sans);
+        .row-title {
             font-weight: 700;
-            font-size: 1.02rem;
+            font-size: 0.95rem;
+            line-height: 1.25;
         }
 
-        .ledger-platform {
+        .row-sub {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
+            font-size: 0.6rem;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.14em;
             color: var(--text-muted);
         }
 
-        .ledger-arrow {
-            font-size: 0.9rem;
+        .row-arrow {
+            font-size: 0.8rem;
             color: var(--text-muted);
-            transition: transform 0.25s ease, color 0.25s ease;
+            transition: transform 0.2s ease, color 0.2s ease;
         }
 
-        .ledger-row:hover .ledger-arrow {
-            transform: translateX(4px);
-            color: var(--accent-b);
+        .row:hover .row-arrow { transform: translateX(3px); color: var(--accent-b); }
+
+        /* Fila principal (WhatsApp) */
+        .row-primary {
+            background: var(--accent-a);
+            color: var(--on-accent-a);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         }
 
-        .chapter-dark-section {
+        .row-primary:hover { background: var(--accent-a); filter: brightness(1.05); }
+        .row-primary:active { transform: scale(0.985); filter: brightness(0.97); }
+        .row-primary:focus-visible { outline: 2px solid var(--on-accent-a); outline-offset: -2px; }
+
+        .row-primary .chip { background: color-mix(in srgb, var(--on-accent-a) 18%, transparent); color: var(--on-accent-a); }
+        .row-primary .row-sub { color: color-mix(in srgb, var(--on-accent-a) 78%, transparent); }
+        .row-primary .row-arrow { color: color-mix(in srgb, var(--on-accent-a) 78%, transparent); }
+        .row-primary:hover .row-arrow { color: var(--on-accent-a); }
+
+        /* ---------- Formulario (tarjeta oscura) ---------- */
+        .card-dark {
             background-color: var(--soot);
             color: var(--cream);
             border: 1px solid rgba(242, 233, 214, 0.15);
             border-radius: var(--radius-card);
-            padding: 2.5rem 2rem;
-            position: relative;
-            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+            padding: 1.4rem 1.15rem;
+            box-shadow: 0 16px 32px -22px rgba(0, 0, 0, 0.7);
+            gap: 0.85rem;
         }
 
-        .chapter-dark-section .section-overline {
-            color: var(--accent-b-bright);
-        }
+        .card-dark .sec-label { color: var(--crimson-bright); }
+        .card-dark .sec-label::after { background-color: var(--crimson-bright); }
 
-        .chapter-dark-section .section-overline::after {
-            background-color: var(--accent-b-bright);
-        }
-
-        .chapter-dark-section .section-main-heading {
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
             color: var(--cream);
-        }
-
-        .chapter-dark-section .section-header-editorial {
-            margin-top: 0;
+            letter-spacing: -0.01em;
         }
 
         .form-intro {
-            color: rgba(242, 233, 214, 0.8);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
+            color: rgba(242, 233, 214, 0.78);
+            font-size: 0.85rem;
         }
 
-        .form-grid-ed {
+        .form-grid {
             display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 1.25rem;
-            margin-top: 1.5rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem 0.75rem;
+            margin-top: 0.35rem;
         }
 
-        .form-group-ed {
-            grid-column: span 12;
+        .form-group {
+            grid-column: span 2;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
 
-        .form-label-ed {
+        .form-label {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.62rem;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: rgba(242, 233, 214, 0.75);
+            letter-spacing: 0.18em;
+            color: rgba(242, 233, 214, 0.72);
         }
 
-        .form-input-ed, .form-select-ed, .form-textarea-ed {
+        .form-input, .form-select, .form-textarea {
             width: 100%;
             background-color: rgba(25, 20, 16, 0.6);
             border: 1px solid rgba(242, 233, 214, 0.2);
             border-radius: 8px;
-            padding: 0.85rem 1rem;
+            padding: 0.72rem 0.8rem;
             color: var(--cream);
             font-family: var(--font-sans);
             font-size: 16px;
             outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-input-ed:focus, .form-select-ed:focus, .form-textarea-ed:focus {
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
             border-color: var(--crimson-bright);
             box-shadow: 0 0 0 3px rgba(255, 116, 87, 0.15);
         }
 
-        .btn-editorial-submit {
-            grid-column: span 12;
+        .btn-submit {
+            grid-column: span 2;
             background: var(--crimson-bright);
             color: var(--soot);
             border: none;
             border-radius: 8px;
-            padding: 1.1rem 1.5rem;
+            padding: 0.95rem 1.25rem;
             font-family: var(--font-mono);
-            font-size: 0.82rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-weight: 700;
+            letter-spacing: 0.18em;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.75rem;
-            transition: all 0.25s ease;
-            margin-top: 0.5rem;
+            gap: 0.65rem;
+            transition: filter 0.2s ease, transform 0.15s ease;
         }
 
-        .btn-editorial-submit:hover {
-            background: #ffffff;
-            color: var(--soot);
-            transform: translateY(-2px);
-        }
+        .btn-submit:hover { filter: brightness(1.08); }
+        .btn-submit:active { transform: scale(0.98); }
+        .btn-submit:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
 
-        .btn-editorial-submit:active {
-            transform: translateY(0) scale(0.98);
-        }
-
-        .btn-block {
-            width: 100%;
-            margin-top: 2rem;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(25, 20, 16, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-card-editorial {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-card);
-            width: 100%;
-            max-width: 680px;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 1.5rem;
-            position: relative;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            color: var(--text-main);
-        }
-
-        .modal-close-btn {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: transparent;
-            border: 1px solid var(--border-hairline);
-            color: var(--text-main);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-        }
-
-        .modal-close-btn:hover {
-            border-color: var(--accent-b);
-            color: var(--accent-b);
-        }
-
-        .modal-overline {
-            margin-bottom: 1rem;
-        }
-
-        .modal-heading {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .modal-lead {
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .proposal-block {
-            border-left: 2px solid var(--accent-a);
-            padding-left: 1.25rem;
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .proposal-block h4 {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        .proposal-block p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-        }
-
-        .proposal-block--crimson { border-left-color: var(--accent-b); }
-        .proposal-block--gold { border-left-color: var(--accent-c); }
-
-        .toast-ed {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--soot);
-            color: var(--cream);
-            border: 1px solid rgba(242, 233, 214, 0.2);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            z-index: 3000;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .toast-ed.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
+        /* ---------- FAQ ---------- */
+        .faq-list { display: flex; flex-direction: column; gap: 0.6rem; }
 
         .faq-item {
             border: 1px solid var(--border-hairline);
@@ -953,28 +490,26 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
-            padding: 1.25rem 1.5rem;
+            gap: 0.85rem;
+            padding: 0.95rem 1.05rem;
+            min-height: 56px;
             background: transparent;
             border: none;
             font-family: var(--font-sans);
-            font-size: 1rem;
+            font-size: 0.93rem;
             font-weight: 600;
             color: var(--text-main);
             cursor: pointer;
             text-align: left;
         }
 
-        .faq-btn:focus-visible {
-            outline: 2px solid var(--accent-b);
-            outline-offset: -2px;
-        }
+        .faq-btn:focus-visible { outline: 2px solid var(--accent-b); outline-offset: -2px; }
 
         .faq-icon {
             color: var(--accent-b);
-            transition: transform 0.3s ease;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             flex-shrink: 0;
+            transition: transform 0.25s ease;
         }
 
         .faq-content {
@@ -984,30 +519,33 @@
         }
 
         .faq-content p {
-            padding: 0 1.5rem 1.5rem;
+            padding: 0 1.05rem 1rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.87rem;
             line-height: 1.6;
         }
 
+        /* ---------- Testimonios ---------- */
         .testimonial-card {
-            grid-column: span 12;
-            cursor: default;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            padding: 1.15rem 1.2rem;
         }
 
         .stars {
             display: flex;
-            gap: 0.4rem;
+            gap: 0.3rem;
             color: var(--accent-c);
-            margin-bottom: 1rem;
-            font-size: 0.85rem;
+            margin-bottom: 0.65rem;
+            font-size: 0.72rem;
         }
 
         .testimonial-quote {
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-style: italic;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.9rem;
             line-height: 1.5;
             color: var(--text-main);
         }
@@ -1015,14 +553,14 @@
         .testimonial-meta {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.65rem;
             border-top: 1px solid var(--border-hairline);
-            padding-top: 1rem;
+            padding-top: 0.8rem;
         }
 
         .avatar-initials {
-            width: 38px;
-            height: 38px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: var(--bg-main);
             border: 1px solid var(--border-hairline);
@@ -1030,54 +568,32 @@
             align-items: center;
             justify-content: center;
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: var(--text-muted);
             flex-shrink: 0;
         }
 
-        .testimonial-name {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            line-height: 1.2;
-        }
+        .testimonial-name { font-weight: 700; font-size: 0.88rem; line-height: 1.2; }
 
         .testimonial-role {
             font-family: var(--font-mono);
-            font-size: 0.65rem;
+            font-size: 0.58rem;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.14em;
             color: var(--text-muted);
         }
 
-        footer.editorial-footer {
-            margin-top: 2rem;
-            padding-top: 2rem;
+        /* ---------- Footer ---------- */
+        .footer {
+            margin-top: 0.35rem;
+            padding-top: 1.35rem;
             border-top: 1px solid var(--border-hairline);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
             text-align: center;
-        }
-
-        .footer-watermark {
-            font-family: var(--font-display);
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-style: italic;
-            font-weight: 900;
-            color: transparent;
-            -webkit-text-stroke: 1px var(--border-hairline);
-            line-height: 0.9;
-            user-select: none;
-        }
-
-        .footer-credits {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.62rem;
             text-transform: uppercase;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.18em;
             color: var(--text-muted);
         }
 
@@ -1087,43 +603,128 @@
             border-bottom: 1px solid var(--border-hairline);
             margin-top: 0.5rem;
             display: inline-block;
+            padding-bottom: 1px;
         }
 
+        /* ---------- Modal ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 20, 16, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-card);
+            width: 100%;
+            max-width: 560px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.4rem 1.25rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            background: transparent;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-main);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-close:hover, .modal-close:focus-visible { border-color: var(--accent-b); color: var(--accent-b); outline: none; }
+
+        .modal-heading {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            padding-right: 2.5rem;
+        }
+
+        .modal-lead {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .proposal-block {
+            border-left: 2px solid var(--accent-a);
+            padding-left: 1rem;
+            margin-top: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .proposal-block h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; }
+        .proposal-block p { color: var(--text-muted); font-size: 0.88rem; }
+        .proposal-block--crimson { border-left-color: var(--accent-b); }
+        .proposal-block--gold { border-left-color: var(--accent-c); }
+
+        .btn-block { width: 100%; margin-top: 1.5rem; }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed;
+            bottom: max(1.1rem, env(safe-area-inset-bottom));
+            left: 1rem;
+            right: 1rem;
+            margin: 0 auto;
+            max-width: 420px;
+            background: var(--soot);
+            color: var(--cream);
+            border: 1px solid rgba(242, 233, 214, 0.2);
+            padding: 0.85rem 1.1rem;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ---------- Ajustes ≥ 640px ---------- */
         @media (min-width: 640px) {
-            .stat-strip {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .stat-cell {
-                border-bottom: none;
-                border-right: 1px solid var(--border-hairline);
-            }
-
-            .stat-cell:last-child {
-                border-right: none;
-            }
-
-            .form-group-ed.half {
-                grid-column: span 6;
-            }
-
-            .modal-card-editorial {
-                padding: 2.5rem;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .hero-card {
-                grid-template-columns: 160px 1fr;
-                padding: 3rem 2.5rem;
-                align-items: center;
-                gap: 2.5rem;
-            }
-
-            .card-whatsapp-ed,
-            .card-calendar-ed {
-                grid-column: span 6;
-            }
+            .form-group.half { grid-column: span 1; }
+            .hero-name { font-size: 1.9rem; }
+            .avatar { width: 68px; height: 68px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1132,22 +733,19 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-
-            html {
-                scroll-behavior: auto;
-            }
+            html { scroll-behavior: auto; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Sprite de iconos (Font Awesome 6.4.0 embebido) -->
+    <!-- Sprite de iconos (Font Awesome 6 embebido) -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol>
         <symbol id="i-graduation" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol>
         <symbol id="i-arrow-long" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></symbol>
-        <symbol id="i-expand" viewBox="0 0 512 512"><path d="M344 0H488c13.3 0 24 10.7 24 24V168c0 9.7-5.8 18.5-14.8 22.2s-19.3 1.7-26.2-5.2l-39-39-87 87c-9.4 9.4-24.6 9.4-33.9 0l-32-32c-9.4-9.4-9.4-24.6 0-33.9l87-87L327 41c-6.9-6.9-8.9-17.2-5.2-26.2S334.3 0 344 0zM168 512H24c-13.3 0-24-10.7-24-24V344c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2l39 39 87-87c9.4-9.4 24.6-9.4 33.9 0l32 32c9.4 9.4 9.4 24.6 0 33.9l-87 87 39 39c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8z"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 448 512"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></symbol>
         <symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
         <symbol id="i-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></symbol>
         <symbol id="i-plus" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/></symbol>
@@ -1161,243 +759,170 @@
         <symbol id="i-chevron" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
     </svg>
 
-    <!-- Film Grain Texture Overlay -->
-    <div class="film-grain"></div>
-
     <div class="container">
 
+        <!-- Barra superior: marca · idioma · tema -->
         <nav class="top-bar">
-            <div class="chapter-tag">
-                <span data-i18n="navTag">§ 01 · HUB ACADÉMICO DE IDIOMAS</span>
-            </div>
+            <span class="brand" data-i18n="tagTop">§ 01 · Hub de Idiomas</span>
             <div class="top-actions">
                 <div class="lang-wrap">
                     <select id="langSelect" class="lang-select" aria-label="Idioma / Language">
-                        <option value="es">Español</option>
-                        <option value="en">English</option>
-                        <option value="pt">Português</option>
-                        <option value="fr">Français</option>
+                        <option value="es">ES</option>
+                        <option value="en">EN</option>
+                        <option value="pt">PT</option>
+                        <option value="fr">FR</option>
                     </select>
                     <svg class="ic lang-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
                 </div>
-                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar tema" data-i18n-attr="aria-label" data-i18n-attr-key="themeAria">
+                <button class="icon-btn" id="themeToggleBtn" aria-label="Cambiar tema">
                     <svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg>
-                    <span id="themeBtnText" data-i18n="themeDark">Capítulo Oscuro</span>
                 </button>
             </div>
         </nav>
 
-        <header class="hero-card">
-            <div class="avatar-container">
-                <span class="avatar-fallback" aria-hidden="true">JM</span>
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Jonathan M." class="avatar-img" width="140" height="140" decoding="async">
-                <div class="badge-lic" title="Licenciado en Educación" data-i18n-attr="title" data-i18n-attr-key="badgeTitle">
-                    <svg class="ic" aria-hidden="true"><use href="#i-graduation"></use></svg>
+        <!-- Hero compacto -->
+        <header class="hero">
+            <div class="hero-head">
+                <div class="avatar">
+                    <span class="avatar-fallback" aria-hidden="true">JM</span>
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=160" alt="Jonathan M." class="avatar-img" width="58" height="58" decoding="async" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <h1 class="hero-name" data-i18n-html="heroTitle">Jonathan M. <em>«Idiomas»</em></h1>
+                    <p class="hero-sub" data-i18n="heroSub">Pedagogía & Didáctica Aplicada</p>
                 </div>
             </div>
-
-            <div class="hero-details">
-                <span class="hero-sub" data-i18n="heroSub">Pedagogía & Didáctica Aplicada</span>
-                <h1 class="hero-title" data-i18n-html="heroTitle">Jonathan M. <em>«Idiomas»</em></h1>
-                <p class="hero-bio" data-i18n-html="heroBio">
-                    Profesor de <em class="font-display">Español</em> y <em class="font-display">Francés</em>. Licenciado en Educación especializado en metodologías activas y aprendizaje conversacional estructurado.
-                </p>
-
-                <div class="category-pills">
-                    <span class="pill"><span class="dot dot-viridian"></span> <span data-i18n="pillLic">Lic. en Educación</span></span>
-                    <span class="pill"><span class="dot dot-crimson"></span> <span data-i18n="pillLangs">Español & Francés</span></span>
-                    <span class="pill"><span class="dot dot-gold"></span> <span data-i18n="pillMode">Modalidad 1 a 1</span></span>
-                </div>
-            </div>
+            <p class="hero-bio" data-i18n-html="heroBio">
+                Profesor de <em class="font-display">Español</em> y <em class="font-display">Francés</em>. Licenciado en Educación especializado en metodologías activas y aprendizaje conversacional estructurado.
+            </p>
         </header>
 
-        <div class="stat-strip">
-            <div class="stat-cell stat-featured">
-                <svg class="ic stat-icon" aria-hidden="true"><use href="#i-graduation"></use></svg>
-                <span class="stat-label" data-i18n="stat1Label">Licenciatura en Educación</span>
-            </div>
-            <div class="stat-cell">
-                <span class="stat-number" data-i18n="stat2Num">2 Idiomas</span>
-                <span class="stat-label" data-i18n="stat2Label">Español · Francés</span>
-            </div>
-            <div class="stat-cell">
-                <span class="stat-number">100%</span>
-                <span class="stat-label" data-i18n="stat3Label">Adaptabilidad de Horarios</span>
-            </div>
-        </div>
-
-        <div class="marquee-wrapper">
-            <div class="marquee-content">
-                <div class="marquee-item">
-                    <span data-i18n="mq1a">Español conversacional y profesional</span>
-                    <span class="mono" data-i18n="mq1b">† Metodología Activa</span>
-                </div>
-                <div class="marquee-item">
-                    <span data-i18n="mq2a">Francés estructurado desde cero a avanzado</span>
-                    <span class="mono" data-i18n="mq2b">· Lic. en Educación</span>
-                </div>
-                <div class="marquee-item">
-                    <span data-i18n="mq3a">Clases personalizadas y enfoque didáctico</span>
-                    <span class="mono" data-i18n="mq3b">« Idiomas Web »</span>
-                </div>
-            </div>
-        </div>
-
+        <!-- § 02 · Accesos directos -->
         <section>
-            <div class="section-header-editorial">
-                <div class="ghost-num">02</div>
-                <div class="section-title-text">
-                    <span class="section-overline" data-i18n="sec02Ov">§ 02 · Accesos Directos</span>
-                    <h2 class="section-main-heading" data-i18n="sec02T">Coordinación & Reservas</h2>
-                </div>
-            </div>
+            <p class="sec-label" data-i18n="ovActions">§ 02 · Accesos Directos</p>
 
-            <div class="cards-grid">
-
-                <!-- WhatsApp Direct Link -->
-                <a href="https://wa.me/553299092071?text=Hola%20Jonathan!%20Quiero%20solicitar%20informaci%C3%B3n%20sobre%20las%20clases%20de%20idiomas." target="_blank" rel="noopener" id="waCardLink" class="card-editorial card-whatsapp-ed">
-                    <div class="card-top-line">
-                        <span class="card-category-tag" data-i18n="cardWaTag">Atención Inmediata</span>
-                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-arrow-long"></use></svg>
-                    </div>
-                    <div>
-                        <h3 class="card-heading-ed" data-i18n="cardWaT">Contacto Directo por WhatsApp</h3>
-                        <p class="card-subtext-ed" data-i18n="cardWaS">Envíame un mensaje al (+55 32 99092-071) para consultas rápidas, disponibilidad o dudas particulares.</p>
-                    </div>
+            <div class="list">
+                <!-- WhatsApp (acción principal) -->
+                <a href="https://wa.me/553299092071?text=Hola%20Jonathan!%20Quiero%20solicitar%20informaci%C3%B3n%20sobre%20las%20clases%20de%20idiomas." target="_blank" rel="noopener" id="waCardLink" class="row row-primary">
+                    <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title" data-i18n="waT">Contacto Directo por WhatsApp</span>
+                        <span class="row-sub">+55 32 99092-071</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow-long"></use></svg>
                 </a>
 
-                <!-- Schedule Picker -->
-                <a href="https://calendly.com" target="_blank" rel="noopener" class="card-editorial card-calendar-ed">
-                    <div class="card-top-line">
-                        <span class="card-category-tag" data-i18n="cardCalTag">Agenda Digital</span>
-                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-arrow-long"></use></svg>
-                    </div>
-                    <div>
-                        <h3 class="card-heading-ed" data-i18n="cardCalT">Seleccionador de Horarios</h3>
-                        <p class="card-subtext-ed" data-i18n="cardCalS">Consulta el calendario interactivo e inscríbete en el turno semanal que mejor se ajuste a tu zona horaria.</p>
-                    </div>
+                <!-- Horarios -->
+                <a href="https://calendly.com" target="_blank" rel="noopener" class="row">
+                    <span class="chip chip-gold"><svg class="ic" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title" data-i18n="calT">Seleccionador de Horarios</span>
+                        <span class="row-sub" data-i18n="calS">Agenda Digital</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
                 </a>
 
-                <!-- Class Proposal Modal Trigger -->
-                <div class="card-editorial card-proposal-ed" id="openProposalBtn" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="proposalModal">
-                    <div class="card-top-line">
-                        <span class="card-category-tag" data-i18n="cardPropTag">Plan Académico</span>
-                        <svg class="ic arrow-icon-editorial" aria-hidden="true"><use href="#i-expand"></use></svg>
-                    </div>
-                    <div>
-                        <h3 class="card-heading-ed" data-i18n="cardPropT">Propuesta Pedagógica & Metodología</h3>
-                        <p class="card-subtext-ed" data-i18n="cardPropS">Despliega los fundamentos pedagógicos, modalidades de trabajo 1 a 1 y recursos didácticos incluidos.</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section>
-            <div class="section-header-editorial">
-                <div class="ghost-num">03</div>
-                <div class="section-title-text">
-                    <span class="section-overline" data-i18n="sec03Ov">§ 03 · Canales Digitales</span>
-                    <h2 class="section-main-heading" data-i18n="sec03T">Contenido & Publicaciones</h2>
-                </div>
-            </div>
-
-            <div class="ledger-container">
-                <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" class="ledger-row yt">
-                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-youtube"></use></svg>
-                    <div class="ledger-meta">
-                        <span class="ledger-handle">@idiomasweb</span>
-                        <span class="ledger-platform" data-i18n="ledYt">YouTube · Clases y Lecciones</span>
-                    </div>
-                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-
-                <a href="https://www.instagram.com/idiomaswebespanol" target="_blank" rel="noopener" class="ledger-row ig">
-                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
-                    <div class="ledger-meta">
-                        <span class="ledger-handle">@idiomaswebespanol</span>
-                        <span class="ledger-platform" data-i18n="ledIg">Instagram · Vocabulario y Tips</span>
-                    </div>
-                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-
-                <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" class="ledger-row tk">
-                    <svg class="ic ledger-icon" aria-hidden="true"><use href="#i-tiktok"></use></svg>
-                    <div class="ledger-meta">
-                        <span class="ledger-handle">@idiomaswebesp</span>
-                        <span class="ledger-platform" data-i18n="ledTk">TikTok · Píldoras Lingüísticas</span>
-                    </div>
-                    <svg class="ic ledger-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-            </div>
-        </section>
-
-        <section>
-            <div class="section-header-editorial">
-                <div class="ghost-num">04</div>
-                <div class="section-title-text">
-                    <span class="section-overline" data-i18n="sec04Ov">§ 04 · Experiencias Reales</span>
-                    <h2 class="section-main-heading" data-i18n="sec04T">Lo que dicen mis alumnos</h2>
-                </div>
-            </div>
-
-            <div class="cards-grid">
-                <!-- Testimonio 1 -->
-                <div class="card-editorial testimonial-card">
-                    <div class="stars">
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                    </div>
-                    <p class="testimonial-quote" data-i18n="test1Q">
-                        «Jonathan no solo enseña el idioma, te enseña a pensar en él. Su metodología estructurada me ayudó a aprobar mi examen DELE B2 en solo 4 meses. Su paciencia es infinita.»
-                    </p>
-                    <div class="testimonial-meta">
-                        <div class="avatar-initials">SB</div>
-                        <div>
-                            <p class="testimonial-name">Sarah B.</p>
-                            <p class="testimonial-role" data-i18n="test1R">Estudiante de Español</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonio 2 -->
-                <div class="card-editorial testimonial-card">
-                    <div class="stars">
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-                    </div>
-                    <p class="testimonial-quote" data-i18n="test2Q">
-                        «Las clases de francés son súper dinámicas. A diferencia de otras academias, con él hablas desde el día uno. Excelente profesional con verdadera vocación docente.»
-                    </p>
-                    <div class="testimonial-meta">
-                        <div class="avatar-initials">MR</div>
-                        <div>
-                            <p class="testimonial-name">Miguel R.</p>
-                            <p class="testimonial-role" data-i18n="test2R">Estudiante de Francés</p>
-                        </div>
-                    </div>
+                <!-- Propuesta (modal) -->
+                <div class="row" id="openProposalBtn" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="proposalModal">
+                    <span class="chip chip-crimson"><svg class="ic" aria-hidden="true"><use href="#i-graduation"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title" data-i18n="propT">Propuesta Pedagógica</span>
+                        <span class="row-sub" data-i18n="propS">Plan Académico</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
                 </div>
             </div>
         </section>
 
+        <!-- § 03 · Canales digitales -->
         <section>
-            <div class="section-header-editorial">
-                <div class="ghost-num">05</div>
-                <div class="section-title-text">
-                    <span class="section-overline" data-i18n="sec05Ov">§ 05 · Centro de Ayuda</span>
-                    <h2 class="section-main-heading" data-i18n="sec05T">Preguntas Frecuentes</h2>
-                </div>
+            <p class="sec-label" data-i18n="ovSocial">§ 03 · Canales Digitales</p>
+
+            <div class="list">
+                <a href="https://www.youtube.com/@idiomasweb" target="_blank" rel="noopener" class="row">
+                    <span class="chip chip-crimson"><svg class="ic" aria-hidden="true"><use href="#i-youtube"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title">@idiomasweb</span>
+                        <span class="row-sub" data-i18n="ledYt">YouTube · Clases y Lecciones</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+
+                <a href="https://www.instagram.com/idiomaswebespanol" target="_blank" rel="noopener" class="row">
+                    <span class="chip chip-viridian"><svg class="ic" aria-hidden="true"><use href="#i-instagram"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title">@idiomaswebespanol</span>
+                        <span class="row-sub" data-i18n="ledIg">Instagram · Vocabulario y Tips</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@idiomaswebesp" target="_blank" rel="noopener" class="row">
+                    <span class="chip chip-gold"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"></use></svg></span>
+                    <span class="row-body">
+                        <span class="row-title">@idiomaswebesp</span>
+                        <span class="row-sub" data-i18n="ledTk">TikTok · Píldoras Lingüísticas</span>
+                    </span>
+                    <svg class="ic row-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
             </div>
+        </section>
+
+        <!-- § 04 · Formulario de inscripción -->
+        <section class="card-dark" id="inscripcionSection">
+            <p class="sec-label" data-i18n="ovForm">§ 04 · Inscripción</p>
+            <h2 class="form-title" data-i18n="formTitle">Formulario de Inscripción</h2>
+            <p class="form-intro" data-i18n="formIntro">
+                Completa tus datos y la solicitud se procesará como un mensaje directo a mi WhatsApp para coordinar tu primera sesión.
+            </p>
+
+            <form id="enrollmentForm" class="form-grid">
+                <div class="form-group half">
+                    <label class="form-label" for="nombreInput" data-i18n="lblNombre">Nombre Completo</label>
+                    <input type="text" id="nombreInput" class="form-input" placeholder="Ej. Ana García" autocomplete="name" required data-i18n-attr="placeholder" data-i18n-attr-key="phNombre">
+                </div>
+
+                <div class="form-group half">
+                    <label class="form-label" for="emailInput" data-i18n="lblEmail">Correo Electrónico</label>
+                    <input type="email" id="emailInput" class="form-input" placeholder="ana@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group half">
+                    <label class="form-label" for="idiomaSelect" data-i18n="lblIdioma">Idioma Solicitado</label>
+                    <select id="idiomaSelect" class="form-select" required>
+                        <option value="" disabled selected data-i18n="optIdiomaPh">Selecciona idioma</option>
+                        <option value="Español" data-i18n="optEs">Español</option>
+                        <option value="Francés" data-i18n="optFr">Francés</option>
+                        <option value="Ambos" data-i18n="optAmbos">Ambos Idiomas</option>
+                    </select>
+                </div>
+
+                <div class="form-group half">
+                    <label class="form-label" for="nivelSelect" data-i18n="lblNivel">Nivel Aproximado</label>
+                    <select id="nivelSelect" class="form-select" required>
+                        <option value="Básico (A1-A2)" data-i18n="optN1">Básico (A1 - A2)</option>
+                        <option value="Intermedio (B1-B2)" data-i18n="optN2">Intermedio (B1 - B2)</option>
+                        <option value="Avanzado (C1-C2)" data-i18n="optN3">Avanzado (C1 - C2)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mensajeText" data-i18n="lblMensaje">Objetivos Principales (Opcional)</label>
+                    <textarea id="mensajeText" class="form-textarea" rows="2" placeholder="Ej. Preparar examen B2, viaje de turismo, negocios..." data-i18n-attr="placeholder" data-i18n-attr-key="phMensaje"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span data-i18n="btnSubmit">Solicitar Inscripción</span>
+                    <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- § 05 · FAQ -->
+        <section>
+            <p class="sec-label" data-i18n="ovFaq">§ 05 · Centro de Ayuda</p>
 
             <div class="faq-list">
-
-                <!-- FAQ Item 1 -->
                 <div class="faq-item">
                     <button class="faq-btn" aria-expanded="false" aria-controls="faqContent1">
                         <span data-i18n="faq1Q">¿Qué plataforma usas para las clases?</span>
@@ -1410,7 +935,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ Item 2 -->
                 <div class="faq-item">
                     <button class="faq-btn" aria-expanded="false" aria-controls="faqContent2">
                         <span data-i18n="faq2Q">¿Cómo funcionan los pagos y paquetes?</span>
@@ -1423,7 +947,6 @@
                     </div>
                 </div>
 
-                <!-- FAQ Item 3 -->
                 <div class="faq-item">
                     <button class="faq-btn" aria-expanded="false" aria-controls="faqContent3">
                         <span data-i18n="faq3Q">¿Cuál es la política de cancelación?</span>
@@ -1435,85 +958,70 @@
                         </p>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <section class="chapter-dark-section" id="inscripcionSection">
-            <div class="section-header-editorial">
-                <div class="ghost-num ghost-num-dark">06</div>
-                <div class="section-title-text">
-                    <span class="section-overline" data-i18n="sec06Ov">§ 06 · Onboarding</span>
-                    <h2 class="section-main-heading" data-i18n="sec06T">Formulario de Inscripción</h2>
+        <!-- § 06 · Testimonios -->
+        <section>
+            <p class="sec-label" data-i18n="ovReviews">§ 06 · Experiencias Reales</p>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                </div>
+                <p class="testimonial-quote" data-i18n="test1Q">
+                    «Jonathan no solo enseña el idioma, te enseña a pensar en él. Su metodología estructurada me ayudó a aprobar mi examen DELE B2 en solo 4 meses. Su paciencia es infinita.»
+                </p>
+                <div class="testimonial-meta">
+                    <div class="avatar-initials">SB</div>
+                    <div>
+                        <p class="testimonial-name">Sarah B.</p>
+                        <p class="testimonial-role" data-i18n="test1R">Estudiante de Español</p>
+                    </div>
                 </div>
             </div>
 
-            <p class="form-intro" data-i18n="formIntro">
-                Completa tus datos y la solicitud se procesará como un mensaje directo a mi WhatsApp para coordinar tu primera sesión.
-            </p>
-
-            <form id="enrollmentForm" class="form-grid-ed">
-                <div class="form-group-ed half">
-                    <label class="form-label-ed" for="nombreInput" data-i18n="lblNombre">Nombre Completo</label>
-                    <input type="text" id="nombreInput" class="form-input-ed" placeholder="Ej. Ana García" autocomplete="name" required data-i18n-attr="placeholder" data-i18n-attr-key="phNombre">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
+                    <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
                 </div>
-
-                <div class="form-group-ed half">
-                    <label class="form-label-ed" for="emailInput" data-i18n="lblEmail">Correo Electrónico</label>
-                    <input type="email" id="emailInput" class="form-input-ed" placeholder="ana@example.com" autocomplete="email" required>
+                <p class="testimonial-quote" data-i18n="test2Q">
+                    «Las clases de francés son súper dinámicas. A diferencia de otras academias, con él hablas desde el día uno. Excelente profesional con verdadera vocación docente.»
+                </p>
+                <div class="testimonial-meta">
+                    <div class="avatar-initials">MR</div>
+                    <div>
+                        <p class="testimonial-name">Miguel R.</p>
+                        <p class="testimonial-role" data-i18n="test2R">Estudiante de Francés</p>
+                    </div>
                 </div>
-
-                <div class="form-group-ed half">
-                    <label class="form-label-ed" for="idiomaSelect" data-i18n="lblIdioma">Idioma Solicitado</label>
-                    <select id="idiomaSelect" class="form-select-ed" required>
-                        <option value="" disabled selected data-i18n="optIdiomaPh">Selecciona idioma</option>
-                        <option value="Español" data-i18n="optEs">Español</option>
-                        <option value="Francés" data-i18n="optFr">Francés</option>
-                        <option value="Ambos" data-i18n="optAmbos">Ambos Idiomas</option>
-                    </select>
-                </div>
-
-                <div class="form-group-ed half">
-                    <label class="form-label-ed" for="nivelSelect" data-i18n="lblNivel">Nivel Aproximado</label>
-                    <select id="nivelSelect" class="form-select-ed" required>
-                        <option value="Básico (A1-A2)" data-i18n="optN1">Básico (A1 - A2)</option>
-                        <option value="Intermedio (B1-B2)" data-i18n="optN2">Intermedio (B1 - B2)</option>
-                        <option value="Avanzado (C1-C2)" data-i18n="optN3">Avanzado (C1 - C2)</option>
-                    </select>
-                </div>
-
-                <div class="form-group-ed">
-                    <label class="form-label-ed" for="mensajeText" data-i18n="lblMensaje">Objetivos Principales (Opcional)</label>
-                    <textarea id="mensajeText" class="form-textarea-ed" rows="3" placeholder="Ej. Preparar examen B2, viaje de turismo, negocios..." data-i18n-attr="placeholder" data-i18n-attr-key="phMensaje"></textarea>
-                </div>
-
-                <button type="submit" class="btn-editorial-submit">
-                    <span data-i18n="btnSubmit">Solicitar Inscripción</span> <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-                </button>
-            </form>
+            </div>
         </section>
 
-        <footer class="editorial-footer">
-            <div class="footer-watermark">
-                Jonathan M.
-            </div>
-            <div class="footer-credits">
-                <span data-i18n="footerCredits">© 2026 Idiomas Web. Arquitectura Editorial.</span><br>
-                <a href="/cdn-cgi/l/email-protection#dab3beb3b5b7bba9adbfb8bfa9aabbb4b5b69abdb7bbb3b6f4b9b5b7" class="footer-mail"><span class="__cf_email__" data-cfemail="0e676a6761636f7d796b6c6b7d7e6f6061624e69636f6762206d6163">[email&#160;protected]</span></a>
-            </div>
+        <footer class="footer">
+            <span data-i18n="footerCredits">© 2026 Idiomas Web. Arquitectura Editorial.</span><br>
+            <a href="/cdn-cgi/l/email-protection#19707d707674786a6e7c7b7c6a6978777675597e74787075377a7674" class="footer-mail"><span class="__cf_email__" data-cfemail="335a575a5c5e5240445651564043525d5c5f73545e525a5f1d505c5e">[email&#160;protected]</span></a>
         </footer>
 
     </div>
 
-    <!-- Modal: Propuesta Educativa -->
+    <!-- Modal: Propuesta Pedagógica -->
     <div class="modal-overlay" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="proposalTitle">
-        <div class="modal-card-editorial">
-            <button class="modal-close-btn" id="closeProposalBtn" aria-label="Cerrar" data-i18n-attr="aria-label" data-i18n-attr-key="closeAria">
+        <div class="modal-card">
+            <button class="modal-close" id="closeProposalBtn" aria-label="Cerrar">
                 <svg class="ic" aria-hidden="true"><use href="#i-xmark"></use></svg>
             </button>
 
-            <div class="section-overline modal-overline" data-i18n="modalOver">Documento Académico</div>
-            <h2 class="section-main-heading modal-heading" id="proposalTitle" data-i18n="modalTitle">Propuesta Pedagógica</h2>
+            <p class="sec-label" data-i18n="modalOver">Documento Académico</p>
+            <h2 class="modal-heading" id="proposalTitle" data-i18n="modalTitle">Propuesta Pedagógica</h2>
 
             <p class="modal-lead" data-i18n-html="modalLead">
                 Mi enfoque como Licenciado en Educación se basa en el <strong>aprendizaje activo</strong>. No memorizamos listas; construimos significado a través de la conversación estructurada y escenarios reales.
@@ -1534,15 +1042,15 @@
                 <p data-i18n-html="blk3P">• 15m: Warm-up conversacional.<br>• 30m: Núcleo estructural (gramática/vocabulario aplicado).<br>• 15m: Role-play y feedback correctivo.</p>
             </div>
 
-            <button class="btn-editorial-submit btn-block" id="startNowBtn">
+            <button class="btn-submit btn-block" id="startNowBtn">
                 <span data-i18n="btnStart">Comenzar ahora</span>
             </button>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast-ed" id="toastEd" role="status" aria-live="polite">
-        <svg class="ic fa-spin" aria-hidden="true"><use href="#i-spinner"></use></svg>
+    <!-- Toast -->
+    <div class="toast" id="toastEd" role="status" aria-live="polite">
+        <svg class="ic spin" aria-hidden="true"><use href="#i-spinner"></use></svg>
         <span id="toastMsg" data-i18n="toastProcess">Procesando...</span>
     </div>
 
@@ -1551,63 +1059,29 @@
     'use strict';
 
     /* ============================================================
-       I18N — Diccionarios de traducción: es · en · pt · fr
+       I18N — Diccionarios: es · en · pt · fr
        ============================================================ */
     var I18N = {
  "es": {
-  "navTag": "§ 01 · HUB ACADÉMICO DE IDIOMAS",
-  "themeDark": "Capítulo Oscuro",
-  "themeLight": "Capítulo Claro",
+  "tagTop": "§ 01 · Hub de Idiomas",
   "themeAria": "Cambiar tema",
   "heroSub": "Pedagogía & Didáctica Aplicada",
   "heroTitle": "Jonathan M. <em>«Idiomas»</em>",
   "heroBio": "Profesor de <em class=\"font-display\">Español</em> y <em class=\"font-display\">Francés</em>. Licenciado en Educación especializado en metodologías activas y aprendizaje conversacional estructurado.",
-  "pillLic": "Lic. en Educación",
-  "pillLangs": "Español & Francés",
-  "pillMode": "Modalidad 1 a 1",
-  "badgeTitle": "Licenciado en Educación",
-  "stat1Label": "Licenciatura en Educación",
-  "stat2Num": "2 Idiomas",
-  "stat2Label": "Español · Francés",
-  "stat3Label": "Adaptabilidad de Horarios",
-  "mq1a": "Español conversacional y profesional",
-  "mq1b": "† Metodología Activa",
-  "mq2a": "Francés estructurado desde cero a avanzado",
-  "mq2b": "· Lic. en Educación",
-  "mq3a": "Clases personalizadas y enfoque didáctico",
-  "mq3b": "« Idiomas Web »",
-  "sec02Ov": "§ 02 · Accesos Directos",
-  "sec02T": "Coordinación & Reservas",
-  "cardWaTag": "Atención Inmediata",
-  "cardWaT": "Contacto Directo por WhatsApp",
-  "cardWaS": "Envíame un mensaje al (+55 32 99092-071) para consultas rápidas, disponibilidad o dudas particulares.",
-  "cardCalTag": "Agenda Digital",
-  "cardCalT": "Seleccionador de Horarios",
-  "cardCalS": "Consulta el calendario interactivo e inscríbete en el turno semanal que mejor se ajuste a tu zona horaria.",
-  "cardPropTag": "Plan Académico",
-  "cardPropT": "Propuesta Pedagógica & Metodología",
-  "cardPropS": "Despliega los fundamentos pedagógicos, modalidades de trabajo 1 a 1 y recursos didácticos incluidos.",
-  "sec03Ov": "§ 03 · Canales Digitales",
-  "sec03T": "Contenido & Publicaciones",
+  "ovActions": "§ 02 · Accesos Directos",
+  "ovSocial": "§ 03 · Canales Digitales",
+  "ovForm": "§ 04 · Inscripción",
+  "ovFaq": "§ 05 · Centro de Ayuda",
+  "ovReviews": "§ 06 · Experiencias Reales",
+  "waT": "Contacto Directo por WhatsApp",
+  "calT": "Seleccionador de Horarios",
+  "calS": "Agenda Digital",
+  "propT": "Propuesta Pedagógica",
+  "propS": "Plan Académico",
   "ledYt": "YouTube · Clases y Lecciones",
   "ledIg": "Instagram · Vocabulario y Tips",
   "ledTk": "TikTok · Píldoras Lingüísticas",
-  "sec04Ov": "§ 04 · Experiencias Reales",
-  "sec04T": "Lo que dicen mis alumnos",
-  "test1Q": "«Jonathan no solo enseña el idioma, te enseña a pensar en él. Su metodología estructurada me ayudó a aprobar mi examen DELE B2 en solo 4 meses. Su paciencia es infinita.»",
-  "test1R": "Estudiante de Español",
-  "test2Q": "«Las clases de francés son súper dinámicas. A diferencia de otras academias, con él hablas desde el día uno. Excelente profesional con verdadera vocación docente.»",
-  "test2R": "Estudiante de Francés",
-  "sec05Ov": "§ 05 · Centro de Ayuda",
-  "sec05T": "Preguntas Frecuentes",
-  "faq1Q": "¿Qué plataforma usas para las clases?",
-  "faq1A": "Principalmente utilizo <strong>Google Meet</strong> o <strong>Zoom</strong>, dependiendo de tu preferencia. Ambas permiten compartir pantalla, audio de alta calidad y usar pizarras interactivas para una clase sumamente dinámica.",
-  "faq2Q": "¿Cómo funcionan los pagos y paquetes?",
-  "faq2A": "Puedes abonar clase por clase, pero recomiendo adquirir un <strong>paquete de 4 u 8 clases mensuales</strong> ya que incluye un descuento preferencial. Acepto pagos internacionales a través de PayPal, Wise o transferencia bancaria directa (ej. Pix en Brasil).",
-  "faq3Q": "¿Cuál es la política de cancelación?",
-  "faq3A": "Entiendo que surgen imprevistos. Puedes reprogramar o cancelar una clase sin costo si me avisas con un mínimo de <strong>24 horas de antelación</strong>. De lo contrario, la clase se considerará impartida para respetar el espacio en la agenda.",
-  "sec06Ov": "§ 06 · Onboarding",
-  "sec06T": "Formulario de Inscripción",
+  "formTitle": "Formulario de Inscripción",
   "formIntro": "Completa tus datos y la solicitud se procesará como un mensaje directo a mi WhatsApp para coordinar tu primera sesión.",
   "lblNombre": "Nombre Completo",
   "phNombre": "Ej. Ana García",
@@ -1624,6 +1098,16 @@
   "lblMensaje": "Objetivos Principales (Opcional)",
   "phMensaje": "Ej. Preparar examen B2, viaje de turismo, negocios...",
   "btnSubmit": "Solicitar Inscripción",
+  "faq1Q": "¿Qué plataforma usas para las clases?",
+  "faq1A": "Principalmente utilizo <strong>Google Meet</strong> o <strong>Zoom</strong>, dependiendo de tu preferencia. Ambas permiten compartir pantalla, audio de alta calidad y usar pizarras interactivas para una clase sumamente dinámica.",
+  "faq2Q": "¿Cómo funcionan los pagos y paquetes?",
+  "faq2A": "Puedes abonar clase por clase, pero recomiendo adquirir un <strong>paquete de 4 u 8 clases mensuales</strong> ya que incluye un descuento preferencial. Acepto pagos internacionales a través de PayPal, Wise o transferencia bancaria directa (ej. Pix en Brasil).",
+  "faq3Q": "¿Cuál es la política de cancelación?",
+  "faq3A": "Entiendo que surgen imprevistos. Puedes reprogramar o cancelar una clase sin costo si me avisas con un mínimo de <strong>24 horas de antelación</strong>. De lo contrario, la clase se considerará impartida para respetar el espacio en la agenda.",
+  "test1Q": "«Jonathan no solo enseña el idioma, te enseña a pensar en él. Su metodología estructurada me ayudó a aprobar mi examen DELE B2 en solo 4 meses. Su paciencia es infinita.»",
+  "test1R": "Estudiante de Español",
+  "test2Q": "«Las clases de francés son súper dinámicas. A diferencia de otras academias, con él hablas desde el día uno. Excelente profesional con verdadera vocación docente.»",
+  "test2R": "Estudiante de Francés",
   "footerCredits": "© 2026 Idiomas Web. Arquitectura Editorial.",
   "modalOver": "Documento Académico",
   "modalTitle": "Propuesta Pedagógica",
@@ -1641,73 +1125,31 @@
   "waCardMsg": "Hola Jonathan! Quiero solicitar información sobre las clases de idiomas.",
   "waFormMsg": "Hola Jonathan! Mi nombre es {nombre} ({email}). Deseo inscribirme en clases de {idioma} (Nivel: {nivel}).",
   "waGoals": "Objetivos:",
-  "waIdioma": {
-   "Español": "español",
-   "Francés": "francés",
-   "Ambos": "ambos idiomas"
-  },
-  "waNivel": {
-   "Básico (A1-A2)": "Básico (A1 - A2)",
-   "Intermedio (B1-B2)": "Intermedio (B1 - B2)",
-   "Avanzado (C1-C2)": "Avanzado (C1 - C2)"
-  },
+  "waIdioma": { "Español": "español", "Francés": "francés", "Ambos": "ambos idiomas" },
+  "waNivel": { "Básico (A1-A2)": "Básico (A1 - A2)", "Intermedio (B1-B2)": "Intermedio (B1 - B2)", "Avanzado (C1-C2)": "Avanzado (C1 - C2)" },
   "metaDesc": "Hub académico de Jonathan M. — profesor de español y francés. Clases 1 a 1, metodologías activas y recursos didácticos. Inscripciones por WhatsApp.",
   "docTitle": "Jonathan M. — Hub de Profesor de Idiomas"
  },
  "en": {
-  "navTag": "§ 01 · LANGUAGE TEACHER HUB",
-  "themeDark": "Dark Chapter",
-  "themeLight": "Light Chapter",
+  "tagTop": "§ 01 · Language Hub",
   "themeAria": "Toggle theme",
   "heroSub": "Applied Pedagogy & Didactics",
   "heroTitle": "Jonathan M. <em>«Languages»</em>",
   "heroBio": "Teacher of <em class=\"font-display\">Spanish</em> and <em class=\"font-display\">French</em>. Degree in Education specialized in active methodologies and structured conversational learning.",
-  "pillLic": "B.A. in Education",
-  "pillLangs": "Spanish & French",
-  "pillMode": "1-to-1 Lessons",
-  "badgeTitle": "Degree in Education",
-  "stat1Label": "Degree in Education",
-  "stat2Num": "2 Languages",
-  "stat2Label": "Spanish · French",
-  "stat3Label": "Schedule Flexibility",
-  "mq1a": "Conversational and professional Spanish",
-  "mq1b": "† Active Methodology",
-  "mq2a": "Structured French from zero to advanced",
-  "mq2b": "· B.A. in Education",
-  "mq3a": "Personalized classes with a didactic approach",
-  "mq3b": "« Idiomas Web »",
-  "sec02Ov": "§ 02 · Quick Access",
-  "sec02T": "Coordination & Booking",
-  "cardWaTag": "Immediate Attention",
-  "cardWaT": "Direct Contact via WhatsApp",
-  "cardWaS": "Send me a message at (+55 32 99092-071) for quick questions, availability or specific doubts.",
-  "cardCalTag": "Digital Calendar",
-  "cardCalT": "Schedule Picker",
-  "cardCalS": "Check the interactive calendar and book the weekly slot that best fits your time zone.",
-  "cardPropTag": "Academic Plan",
-  "cardPropT": "Teaching Proposal & Methodology",
-  "cardPropS": "Explore the pedagogical foundations, 1-to-1 working modes and included teaching resources.",
-  "sec03Ov": "§ 03 · Digital Channels",
-  "sec03T": "Content & Publications",
+  "ovActions": "§ 02 · Quick Access",
+  "ovSocial": "§ 03 · Digital Channels",
+  "ovForm": "§ 04 · Enrollment",
+  "ovFaq": "§ 05 · Help Center",
+  "ovReviews": "§ 06 · Real Experiences",
+  "waT": "Direct Contact via WhatsApp",
+  "calT": "Schedule Picker",
+  "calS": "Digital Calendar",
+  "propT": "Teaching Proposal",
+  "propS": "Academic Plan",
   "ledYt": "YouTube · Classes and Lessons",
   "ledIg": "Instagram · Vocabulary and Tips",
   "ledTk": "TikTok · Language Bites",
-  "sec04Ov": "§ 04 · Real Experiences",
-  "sec04T": "What my students say",
-  "test1Q": "«Jonathan doesn't just teach the language, he teaches you to think in it. His structured methodology helped me pass my DELE B2 exam in just 4 months. His patience is infinite.»",
-  "test1R": "Spanish Student",
-  "test2Q": "«French classes are super dynamic. Unlike other academies, with him you speak from day one. An excellent professional with a true teaching vocation.»",
-  "test2R": "French Student",
-  "sec05Ov": "§ 05 · Help Center",
-  "sec05T": "Frequently Asked Questions",
-  "faq1Q": "What platform do you use for classes?",
-  "faq1A": "I mainly use <strong>Google Meet</strong> or <strong>Zoom</strong>, depending on your preference. Both allow screen sharing, high-quality audio and interactive whiteboards for a highly dynamic class.",
-  "faq2Q": "How do payments and packages work?",
-  "faq2A": "You can pay class by class, but I recommend a <strong>monthly package of 4 or 8 classes</strong> since it includes a preferential discount. I accept international payments via PayPal, Wise or direct bank transfer (e.g. Pix in Brazil).",
-  "faq3Q": "What is the cancellation policy?",
-  "faq3A": "Unexpected things happen. You can reschedule or cancel a class free of charge if you let me know at least <strong>24 hours in advance</strong>. Otherwise, the class will be considered as delivered to respect the space in my schedule.",
-  "sec06Ov": "§ 06 · Onboarding",
-  "sec06T": "Enrollment Form",
+  "formTitle": "Enrollment Form",
   "formIntro": "Fill in your details and the request will be sent as a direct message to my WhatsApp to arrange your first session.",
   "lblNombre": "Full Name",
   "phNombre": "e.g. Ana García",
@@ -1724,6 +1166,16 @@
   "lblMensaje": "Main Goals (Optional)",
   "phMensaje": "e.g. B2 exam prep, travel, business...",
   "btnSubmit": "Request Enrollment",
+  "faq1Q": "What platform do you use for classes?",
+  "faq1A": "I mainly use <strong>Google Meet</strong> or <strong>Zoom</strong>, depending on your preference. Both allow screen sharing, high-quality audio and interactive whiteboards for a highly dynamic class.",
+  "faq2Q": "How do payments and packages work?",
+  "faq2A": "You can pay class by class, but I recommend a <strong>monthly package of 4 or 8 classes</strong> since it includes a preferential discount. I accept international payments via PayPal, Wise or direct bank transfer (e.g. Pix in Brazil).",
+  "faq3Q": "What is the cancellation policy?",
+  "faq3A": "Unexpected things happen. You can reschedule or cancel a class free of charge if you let me know at least <strong>24 hours in advance</strong>. Otherwise, the class will be considered as delivered to respect the space in my schedule.",
+  "test1Q": "«Jonathan doesn't just teach the language, he teaches you to think in it. His structured methodology helped me pass my DELE B2 exam in just 4 months. His patience is infinite.»",
+  "test1R": "Spanish Student",
+  "test2Q": "«French classes are super dynamic. Unlike other academies, with him you speak from day one. An excellent professional with a true teaching vocation.»",
+  "test2R": "French Student",
   "footerCredits": "© 2026 Idiomas Web. Editorial Architecture.",
   "modalOver": "Academic Document",
   "modalTitle": "Teaching Proposal",
@@ -1741,73 +1193,31 @@
   "waCardMsg": "Hello Jonathan! I'd like to get information about language classes.",
   "waFormMsg": "Hello Jonathan! My name is {nombre} ({email}). I'd like to enroll in {idioma} (Level: {nivel}).",
   "waGoals": "Goals:",
-  "waIdioma": {
-   "Español": "Spanish classes",
-   "Francés": "French classes",
-   "Ambos": "both languages"
-  },
-  "waNivel": {
-   "Básico (A1-A2)": "Beginner (A1-A2)",
-   "Intermedio (B1-B2)": "Intermediate (B1-B2)",
-   "Avanzado (C1-C2)": "Advanced (C1-C2)"
-  },
+  "waIdioma": { "Español": "Spanish classes", "Francés": "French classes", "Ambos": "both languages" },
+  "waNivel": { "Básico (A1-A2)": "Beginner (A1-A2)", "Intermedio (B1-B2)": "Intermediate (B1-B2)", "Avanzado (C1-C2)": "Advanced (C1-C2)" },
   "metaDesc": "Academic hub of Jonathan M. — Spanish and French teacher. 1-to-1 lessons, active methodologies and teaching resources. Enrollment via WhatsApp.",
   "docTitle": "Jonathan M. — Language Teacher Hub"
  },
  "pt": {
-  "navTag": "§ 01 · HUB ACADÊMICO DE IDIOMAS",
-  "themeDark": "Capítulo Escuro",
-  "themeLight": "Capítulo Claro",
+  "tagTop": "§ 01 · Hub de Idiomas",
   "themeAria": "Alternar tema",
   "heroSub": "Pedagogia & Didática Aplicada",
   "heroTitle": "Jonathan M. <em>«Idiomas»</em>",
   "heroBio": "Professor de <em class=\"font-display\">Espanhol</em> e <em class=\"font-display\">Francês</em>. Licenciado em Educação, especializado em metodologias ativas e aprendizagem conversacional estruturada.",
-  "pillLic": "Lic. em Educação",
-  "pillLangs": "Espanhol & Francês",
-  "pillMode": "Modalidade 1 a 1",
-  "badgeTitle": "Licenciado em Educação",
-  "stat1Label": "Licenciatura em Educação",
-  "stat2Num": "2 Idiomas",
-  "stat2Label": "Espanhol · Francês",
-  "stat3Label": "Adaptabilidade de Horários",
-  "mq1a": "Espanhol conversacional e profissional",
-  "mq1b": "† Metodologia Ativa",
-  "mq2a": "Francês estruturado do zero ao avançado",
-  "mq2b": "· Lic. em Educação",
-  "mq3a": "Aulas personalizadas com enfoque didático",
-  "mq3b": "« Idiomas Web »",
-  "sec02Ov": "§ 02 · Acessos Rápidos",
-  "sec02T": "Coordenação & Reservas",
-  "cardWaTag": "Atendimento Imediato",
-  "cardWaT": "Contato Direto pelo WhatsApp",
-  "cardWaS": "Envie-me uma mensagem para (+55 32 99092-071) para dúvidas rápidas, disponibilidade ou questões específicas.",
-  "cardCalTag": "Agenda Digital",
-  "cardCalT": "Seletor de Horários",
-  "cardCalS": "Consulte o calendário interativo e inscreva-se no turno semanal que melhor se ajusta ao seu fuso horário.",
-  "cardPropTag": "Plano Acadêmico",
-  "cardPropT": "Proposta Pedagógica & Metodologia",
-  "cardPropS": "Conheça os fundamentos pedagógicos, as modalidades de trabalho 1 a 1 e os recursos didáticos incluídos.",
-  "sec03Ov": "§ 03 · Canais Digitais",
-  "sec03T": "Conteúdo & Publicações",
+  "ovActions": "§ 02 · Acessos Rápidos",
+  "ovSocial": "§ 03 · Canais Digitais",
+  "ovForm": "§ 04 · Inscrição",
+  "ovFaq": "§ 05 · Central de Ajuda",
+  "ovReviews": "§ 06 · Experiências Reais",
+  "waT": "Contato Direto pelo WhatsApp",
+  "calT": "Seletor de Horários",
+  "calS": "Agenda Digital",
+  "propT": "Proposta Pedagógica",
+  "propS": "Plano Acadêmico",
   "ledYt": "YouTube · Aulas e Lições",
   "ledIg": "Instagram · Vocabulário e Dicas",
   "ledTk": "TikTok · Pílulas Linguísticas",
-  "sec04Ov": "§ 04 · Experiências Reais",
-  "sec04T": "O que dizem meus alunos",
-  "test1Q": "«O Jonathan não só ensina o idioma, ele te ensina a pensar nele. A metodologia estruturada dele me ajudou a passar no exame DELE B2 em apenas 4 meses. A paciência dele é infinita.»",
-  "test1R": "Estudante de Espanhol",
-  "test2Q": "«As aulas de francês são super dinâmicas. Diferente de outras academias, com ele você fala desde o primeiro dia. Excelente profissional com verdadeira vocação docente.»",
-  "test2R": "Estudante de Francês",
-  "sec05Ov": "§ 05 · Central de Ajuda",
-  "sec05T": "Perguntas Frequentes",
-  "faq1Q": "Qual plataforma você usa para as aulas?",
-  "faq1A": "Utilizo principalmente o <strong>Google Meet</strong> ou o <strong>Zoom</strong>, dependendo da sua preferência. Ambos permitem compartilhar tela, áudio de alta qualidade e usar lousas interativas para uma aula muito dinâmica.",
-  "faq2Q": "Como funcionam os pagamentos e pacotes?",
-  "faq2A": "Você pode pagar aula por aula, mas recomendo adquirir um <strong>pacote mensal de 4 ou 8 aulas</strong>, pois inclui um desconto preferencial. Aceito pagamentos internacionais via PayPal, Wise ou transferência bancária direta (ex.: Pix no Brasil).",
-  "faq3Q": "Qual é a política de cancelamento?",
-  "faq3A": "Entendo que imprevistos acontecem. Você pode remarcar ou cancelar uma aula sem custo se avisar com pelo menos <strong>24 horas de antecedência</strong>. Caso contrário, a aula será considerada dada para respeitar o espaço na agenda.",
-  "sec06Ov": "§ 06 · Onboarding",
-  "sec06T": "Formulário de Inscrição",
+  "formTitle": "Formulário de Inscrição",
   "formIntro": "Preencha seus dados e a solicitação será processada como uma mensagem direta para o meu WhatsApp para combinar sua primeira aula.",
   "lblNombre": "Nome Completo",
   "phNombre": "Ex.: Ana García",
@@ -1824,6 +1234,16 @@
   "lblMensaje": "Objetivos Principais (Opcional)",
   "phMensaje": "Ex.: Preparar exame B2, viagem, negócios...",
   "btnSubmit": "Solicitar Inscrição",
+  "faq1Q": "Qual plataforma você usa para as aulas?",
+  "faq1A": "Utilizo principalmente o <strong>Google Meet</strong> ou o <strong>Zoom</strong>, dependendo da sua preferência. Ambos permitem compartilhar tela, áudio de alta qualidade e usar lousas interativas para uma aula muito dinâmica.",
+  "faq2Q": "Como funcionam os pagamentos e pacotes?",
+  "faq2A": "Você pode pagar aula por aula, mas recomendo adquirir um <strong>pacote mensal de 4 ou 8 aulas</strong>, pois inclui um desconto preferencial. Aceito pagamentos internacionais via PayPal, Wise ou transferência bancária direta (ex.: Pix no Brasil).",
+  "faq3Q": "Qual é a política de cancelamento?",
+  "faq3A": "Entendo que imprevistos acontecem. Você pode remarcar ou cancelar uma aula sem custo se avisar com pelo menos <strong>24 horas de antecedência</strong>. Caso contrário, a aula será considerada dada para respeitar o espaço na agenda.",
+  "test1Q": "«O Jonathan não só ensina o idioma, ele te ensina a pensar nele. A metodologia estruturada dele me ajudou a passar no exame DELE B2 em apenas 4 meses. A paciência dele é infinita.»",
+  "test1R": "Estudante de Espanhol",
+  "test2Q": "«As aulas de francês são super dinâmicas. Diferente de outras academias, com ele você fala desde o primeiro dia. Excelente profissional com verdadeira vocação docente.»",
+  "test2R": "Estudante de Francês",
   "footerCredits": "© 2026 Idiomas Web. Arquitetura Editorial.",
   "modalOver": "Documento Acadêmico",
   "modalTitle": "Proposta Pedagógica",
@@ -1841,73 +1261,31 @@
   "waCardMsg": "Olá Jonathan! Quero solicitar informações sobre as aulas de idiomas.",
   "waFormMsg": "Olá Jonathan! Meu nome é {nombre} ({email}). Desejo me inscrever nas aulas de {idioma} (Nível: {nivel}).",
   "waGoals": "Objetivos:",
-  "waIdioma": {
-   "Español": "espanhol",
-   "Francés": "francês",
-   "Ambos": "ambos idiomas"
-  },
-  "waNivel": {
-   "Básico (A1-A2)": "Básico (A1-A2)",
-   "Intermedio (B1-B2)": "Intermediário (B1-B2)",
-   "Avanzado (C1-C2)": "Avançado (C1-C2)"
-  },
+  "waIdioma": { "Español": "espanhol", "Francés": "francês", "Ambos": "ambos idiomas" },
+  "waNivel": { "Básico (A1-A2)": "Básico (A1-A2)", "Intermedio (B1-B2)": "Intermediário (B1-B2)", "Avanzado (C1-C2)": "Avançado (C1-C2)" },
   "metaDesc": "Hub acadêmico de Jonathan M. — professor de espanhol e francês. Aulas 1 a 1, metodologias ativas e recursos didáticos. Inscrições pelo WhatsApp.",
   "docTitle": "Jonathan M. — Hub de Professor de Idiomas"
  },
  "fr": {
-  "navTag": "§ 01 · HUB DE PROFESSEUR DE LANGUES",
-  "themeDark": "Chapitre Sombre",
-  "themeLight": "Chapitre Clair",
+  "tagTop": "§ 01 · Hub de Langues",
   "themeAria": "Changer de thème",
   "heroSub": "Pédagogie & Didactique Appliquées",
   "heroTitle": "Jonathan M. <em>«Langues»</em>",
   "heroBio": "Professeur d'<em class=\"font-display\">espagnol</em> et de <em class=\"font-display\">français</em>. Licencié en éducation, spécialisé dans les méthodologies actives et l'apprentissage conversationnel structuré.",
-  "pillLic": "Lic. en éducation",
-  "pillLangs": "Espagnol & Français",
-  "pillMode": "Cours 1 à 1",
-  "badgeTitle": "Licencié en éducation",
-  "stat1Label": "Licence en éducation",
-  "stat2Num": "2 Langues",
-  "stat2Label": "Espagnol · Français",
-  "stat3Label": "Horaires Flexibles",
-  "mq1a": "Espagnol conversationnel et professionnel",
-  "mq1b": "† Méthodologie Active",
-  "mq2a": "Français structuré de zéro à avancé",
-  "mq2b": "· Lic. en éducation",
-  "mq3a": "Cours personnalisés et approche didactique",
-  "mq3b": "« Idiomas Web »",
-  "sec02Ov": "§ 02 · Accès Rapides",
-  "sec02T": "Coordination & Réservations",
-  "cardWaTag": "Réponse Immédiate",
-  "cardWaT": "Contact Direct par WhatsApp",
-  "cardWaS": "Envoyez-moi un message au (+55 32 99092-071) pour des questions rapides, la disponibilité ou des doutes particuliers.",
-  "cardCalTag": "Agenda Numérique",
-  "cardCalT": "Sélecteur d'Horaires",
-  "cardCalS": "Consultez le calendrier interactif et inscrivez-vous au créneau hebdomadaire qui correspond le mieux à votre fuseau horaire.",
-  "cardPropTag": "Plan Académique",
-  "cardPropT": "Proposition Pédagogique & Méthodologie",
-  "cardPropS": "Découvrez les fondements pédagogiques, les modalités de travail 1 à 1 et les ressources didactiques incluses.",
-  "sec03Ov": "§ 03 · Canaux Numériques",
-  "sec03T": "Contenu & Publications",
+  "ovActions": "§ 02 · Accès Rapides",
+  "ovSocial": "§ 03 · Canaux Numériques",
+  "ovForm": "§ 04 · Inscription",
+  "ovFaq": "§ 05 · Centre d'Aide",
+  "ovReviews": "§ 06 · Expériences Réelles",
+  "waT": "Contact Direct par WhatsApp",
+  "calT": "Sélecteur d'Horaires",
+  "calS": "Agenda Numérique",
+  "propT": "Proposition Pédagogique",
+  "propS": "Plan Académique",
   "ledYt": "YouTube · Cours et Leçons",
   "ledIg": "Instagram · Vocabulaire et Conseils",
   "ledTk": "TikTok · Pépites Linguistiques",
-  "sec04Ov": "§ 04 · Expériences Réelles",
-  "sec04T": "Ce que disent mes élèves",
-  "test1Q": "«Jonathan n'enseigne pas seulement la langue, il vous apprend à penser dedans. Sa méthodologie structurée m'a aidé à réussir mon examen DELE B2 en seulement 4 mois. Sa patience est infinie.»",
-  "test1R": "Élève d'Espagnol",
-  "test2Q": "«Les cours de français sont super dynamiques. Contrairement à d'autres académies, avec lui on parle dès le premier jour. Un excellent professionnel avec une vraie vocation d'enseignant.»",
-  "test2R": "Élève de Français",
-  "sec05Ov": "§ 05 · Centre d'Aide",
-  "sec05T": "Questions Fréquentes",
-  "faq1Q": "Quelle plateforme utilisez-vous pour les cours ?",
-  "faq1A": "J'utilise principalement <strong>Google Meet</strong> ou <strong>Zoom</strong>, selon votre préférence. Les deux permettent le partage d'écran, un audio de haute qualité et des tableaux interactifs pour un cours très dynamique.",
-  "faq2Q": "Comment fonctionnent les paiements et les forfaits ?",
-  "faq2A": "Vous pouvez payer cours par cours, mais je recommande un <strong>forfait mensuel de 4 ou 8 cours</strong> qui inclut une remise préférentielle. J'accepte les paiements internationaux via PayPal, Wise ou virement bancaire direct (ex. Pix au Brésil).",
-  "faq3Q": "Quelle est la politique d'annulation ?",
-  "faq3A": "Je comprends que des imprévus arrivent. Vous pouvez reporter ou annuler un cours sans frais si vous me prévenez au moins <strong>24 heures à l'avance</strong>. Sinon, le cours sera considéré comme donné pour respecter le créneau de l'agenda.",
-  "sec06Ov": "§ 06 · Onboarding",
-  "sec06T": "Formulaire d'Inscription",
+  "formTitle": "Formulaire d'Inscription",
   "formIntro": "Remplissez vos informations et la demande sera envoyée comme message direct à mon WhatsApp pour organiser votre première séance.",
   "lblNombre": "Nom Complet",
   "phNombre": "Ex. Ana García",
@@ -1924,6 +1302,16 @@
   "lblMensaje": "Objectifs Principaux (Facultatif)",
   "phMensaje": "Ex. Préparer l'examen B2, voyage, affaires...",
   "btnSubmit": "Demander l'Inscription",
+  "faq1Q": "Quelle plateforme utilisez-vous pour les cours ?",
+  "faq1A": "J'utilise principalement <strong>Google Meet</strong> ou <strong>Zoom</strong>, selon votre préférence. Les deux permettent le partage d'écran, un audio de haute qualité et des tableaux interactifs pour un cours très dynamique.",
+  "faq2Q": "Comment fonctionnent les paiements et les forfaits ?",
+  "faq2A": "Vous pouvez payer cours par cours, mais je recommande un <strong>forfait mensuel de 4 ou 8 cours</strong> qui inclut une remise préférentielle. J'accepte les paiements internationaux via PayPal, Wise ou virement bancaire direct (ex. Pix au Brésil).",
+  "faq3Q": "Quelle est la politique d'annulation ?",
+  "faq3A": "Je comprends que des imprévus arrivent. Vous pouvez reporter ou annuler un cours sans frais si vous me prévenez au moins <strong>24 heures à l'avance</strong>. Sinon, le cours sera considéré comme donné pour respecter le créneau de l'agenda.",
+  "test1Q": "«Jonathan n'enseigne pas seulement la langue, il vous apprend à penser dedans. Sa méthodologie structurée m'a aidé à réussir mon examen DELE B2 en seulement 4 mois. Sa patience est infinie.»",
+  "test1R": "Élève d'Espagnol",
+  "test2Q": "«Les cours de français sont super dynamiques. Contrairement à d'autres académies, avec lui on parle dès le premier jour. Un excellent professionnel avec une vraie vocation d'enseignant.»",
+  "test2R": "Élève de Français",
   "footerCredits": "© 2026 Idiomas Web. Architecture Éditoriale.",
   "modalOver": "Document Académique",
   "modalTitle": "Proposition Pédagogique",
@@ -1941,16 +1329,8 @@
   "waCardMsg": "Bonjour Jonathan ! Je souhaite demander des informations sur les cours de langues.",
   "waFormMsg": "Bonjour Jonathan ! Je m'appelle {nombre} ({email}). Je souhaite m'inscrire à des cours {idioma} (Niveau : {nivel}).",
   "waGoals": "Objectifs :",
-  "waIdioma": {
-   "Español": "d'espagnol",
-   "Francés": "de français",
-   "Ambos": "des deux langues"
-  },
-  "waNivel": {
-   "Básico (A1-A2)": "Débutant (A1-A2)",
-   "Intermedio (B1-B2)": "Intermédiaire (B1-B2)",
-   "Avanzado (C1-C2)": "Avancé (C1-C2)"
-  },
+  "waIdioma": { "Español": "d'espagnol", "Francés": "de français", "Ambos": "des deux langues" },
+  "waNivel": { "Básico (A1-A2)": "Débutant (A1-A2)", "Intermedio (B1-B2)": "Intermédiaire (B1-B2)", "Avanzado (C1-C2)": "Avancé (C1-C2)" },
   "metaDesc": "Hub académique de Jonathan M. — professeur d'espagnol et de français. Cours 1 à 1, méthodologies actives et ressources didactiques. Inscription via WhatsApp.",
   "docTitle": "Jonathan M. — Hub de Professeur de Langues"
  }
@@ -1962,23 +1342,21 @@
 
     var htmlElement = document.documentElement;
     var themeToggleBtn = document.getElementById('themeToggleBtn');
-    var themeIcon = themeToggleBtn.querySelector('.ic');
-    var themeIconUse = themeIcon.querySelector('use');
-    var themeBtnText = document.getElementById('themeBtnText');
+    var themeIconUse = themeToggleBtn.querySelector('use');
     var langSelect = document.getElementById('langSelect');
 
     var currentLang = 'es';
 
-    /* ---------- helpers ---------- */
     function t(key) {
         var v = I18N[currentLang][key];
         return v != null ? v : I18N.es[key];
     }
 
-    function updateThemeText() {
+    function updateThemeBtn() {
         var theme = htmlElement.getAttribute('data-theme');
-        themeBtnText.textContent = theme === 'dark' ? t('themeLight') : t('themeDark');
         themeIconUse.setAttribute('href', theme === 'dark' ? '#i-sun' : '#i-moon');
+        themeToggleBtn.setAttribute('aria-label', t('themeAria'));
+        themeToggleBtn.setAttribute('title', t('themeAria'));
     }
 
     function applyLang(code) {
@@ -2005,7 +1383,7 @@
         els = document.querySelectorAll('[data-i18n-attr]');
         for (i = 0; i < els.length; i++) {
             var ae = els[i];
-            key = ae.getAttribute('data-i18n-attr-key') || ae.getAttribute('data-i18n');
+            key = ae.getAttribute('data-i18n-attr-key');
             var attr = ae.getAttribute('data-i18n-attr');
             if (key && attr && dict[key] != null) ae.setAttribute(attr, dict[key]);
         }
@@ -2014,10 +1392,10 @@
         document.getElementById('metaDesc').setAttribute('content', dict.metaDesc);
         document.getElementById('waCardLink').setAttribute('href', 'https://wa.me/553299092071?text=' + encodeURIComponent(dict.waCardMsg));
 
-        updateThemeText();
+        updateThemeBtn();
     }
 
-    /* ---------- 1. Idioma: detectar navegador + persistir + selector ---------- */
+    /* ---------- 1. Idioma: detectar navegador + persistir ---------- */
     var storedLang = null;
     try { storedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
 
@@ -2036,13 +1414,13 @@
     try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     htmlElement.setAttribute('data-theme', storedTheme || (prefersDark ? 'dark' : 'light'));
-    updateThemeText();
+    updateThemeBtn();
 
     themeToggleBtn.addEventListener('click', function () {
         var next = htmlElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         htmlElement.setAttribute('data-theme', next);
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-        updateThemeText();
+        updateThemeBtn();
     });
 
     /* ---------- 3. Modal Propuesta ---------- */
@@ -2123,8 +1501,7 @@
     function setFaqState(item, open) {
         var btn = item.querySelector('.faq-btn');
         var content = item.querySelector('.faq-content');
-        var icon = btn.querySelector('.faq-icon');
-        var iconUse = icon.querySelector('use');
+        var iconUse = btn.querySelector('.faq-icon use');
         content.style.maxHeight = open ? content.scrollHeight + 'px' : '0px';
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         iconUse.setAttribute('href', open ? '#i-minus' : '#i-plus');
@@ -2139,16 +1516,7 @@
             if (!isOpen) setFaqState(item, true);
         });
     });
-
-    /* ---------- 6. Marquee: duplicar ítems para loop continuo ---------- */
-    var marqueeContent = document.querySelector('.marquee-content');
-    var marqueeItems = Array.prototype.slice.call(marqueeContent.children);
-    marqueeItems.forEach(function (item) {
-        var clone = item.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        marqueeContent.appendChild(clone);
-    });
 })();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2ec70681a520b63',t:'MTc4NzM0NDY4Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2ed4f168f18119d',t:'MTc4NzM1MzgwMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
