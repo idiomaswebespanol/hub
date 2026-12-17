@@ -21,7 +21,7 @@ Sitio estático (sin build) con estética *link-in-bio* para el profesor de espa
 
 ## Cómo editar
 
-- **Enlaces** (WhatsApp, redes, propuesta educativa): en `index.html`. El número está en los `href` de `waCardLink` y `waCalLink` y en la constante `WA_NUMBER` de `app.js`. La «Propuesta Educativa» enlaza a `https://idiomaswebespanol.github.io/propuesta-educativa/`.
+- **Enlaces** (WhatsApp, redes, propuesta educativa, club): en `index.html`. El número está en los `href` de `waCardLink` y `waCalLink` y en la constante `WA_NUMBER` de `app.js`. La «Propuesta Educativa» enlaza a `https://idiomaswebespanol.github.io/propuesta-educativa/` y el «Club de Conversación Pop» a `https://idiomaswebespanol.github.io/propuesta-educativa/club/`.
 - **Textos y traducciones**: en `i18n.js`. Cada clave debe existir en los cuatro idiomas.
 - **Colores y tipografías**: variables CSS al inicio de `styles.css`.
 - **Correo del footer**: en `index.html` (`mailto:`).

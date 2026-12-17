@@ -134,6 +134,36 @@ function check(name, ok, detail = '') {
   await page.click('.faq-item:nth-child(1) .faq-btn');
   check('FAQ sigue funcionando bajo CSP', await page.evaluate(() => !document.querySelector('.faq-item:nth-child(1) .faq-content').hidden));
 
+  // i18n: paridad de claves y enlaces del club
+  const i18nState = await page.evaluate(() => {
+    const dicts = window.I18N;
+    const base = Object.keys(dicts.es).sort();
+    const same = ['en', 'pt', 'fr'].every((l) => JSON.stringify(Object.keys(dicts[l]).sort()) === JSON.stringify(base));
+    const used = Array.from(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-attr-key]'))
+      .flatMap((el) => [el.getAttribute('data-i18n'), el.getAttribute('data-i18n-html'), el.getAttribute('data-i18n-attr-key')])
+      .filter(Boolean);
+    const missing = Array.from(new Set(used.filter((k) => !(k in dicts.es))));
+    const club = document.querySelector('a[href="https://idiomaswebespanol.github.io/propuesta-educativa/club/"]');
+    const lang = document.documentElement.lang;
+    return {
+      same, baseCount: base.length, missing,
+      club: club ? {
+        title: club.querySelector('.link-title').textContent,
+        sub: club.querySelector('.link-sub').textContent,
+        subEsperado: dicts[lang].clubS,
+        lang,
+        target: club.target,
+        rel: club.rel
+      } : null
+    };
+  });
+  check('i18n: mismas claves en los 4 idiomas y sin claves usadas faltantes',
+    i18nState.same && i18nState.missing.length === 0, `${i18nState.baseCount} claves · faltan: [${i18nState.missing.join(', ')}]`);
+  check('Enlace al Club de Conversación Pop presente con textos traducidos',
+    i18nState.club && i18nState.club.target === '_blank' && i18nState.club.rel.includes('noopener') &&
+    i18nState.club.title === 'Club de Conversación Pop' && i18nState.club.sub === i18nState.club.subEsperado,
+    JSON.stringify(i18nState.club));
+
   check('Sin errores de consola ni violaciones CSP', errors.length === 0, errors.join(' | '));
 
   await browser.close();
