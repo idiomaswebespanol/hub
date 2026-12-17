@@ -1,0 +1,13 @@
+{
+  "name": "hub-tests",
+  "private": true,
+  "description": "Pruebas E2E del hub estático con Playwright (Chrome instalado).",
+  "scripts": {
+    "test": "node hub.spec.js && node hub-csp.spec.js",
+    "test:ui": "node hub.spec.js",
+    "test:csp": "node hub-csp.spec.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
