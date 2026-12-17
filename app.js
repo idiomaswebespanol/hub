@@ -10,6 +10,7 @@
     var LANGS = ['es', 'en', 'pt', 'fr'];
     var LANG_KEY = 'jm-hub-lang';
     var THEME_KEY = 'jm-hub-theme';
+    var GEO_KEY = 'jm-hub-country';
     var WA_NUMBER = '553299092071';
 
     // Países cuyo idioma principal es uno de los cuatro del sitio.
@@ -127,13 +128,25 @@
         });
     }
 
-    // Geolocalización por IP (solo si el usuario no eligió idioma manualmente)
+    // Geolocalización por IP (solo si el usuario no eligió idioma manualmente).
+    // El país se guarda en sessionStorage para no repetir la consulta externa.
     function detectCountry() {
+        try {
+            var cached = sessionStorage.getItem(GEO_KEY);
+            if (cached && /^[A-Z]{2}$/.test(cached)) return Promise.resolve(cached);
+        } catch (e) {}
+
+        function remember(country) {
+            try { sessionStorage.setItem(GEO_KEY, country); } catch (e) {}
+            return country;
+        }
+
         return fetchText('https://ipwho.is/?fields=country_code', 3500)
             .then(function (text) {
                 var data = JSON.parse(text);
                 if (data && data.success !== false && data.country_code) {
-                    return String(data.country_code).toUpperCase();
+                    var code = String(data.country_code).toUpperCase();
+                    if (/^[A-Z]{2}$/.test(code)) return remember(code);
                 }
                 throw new Error('no country');
             })
@@ -141,7 +154,7 @@
                 return fetchText('https://ipapi.co/country_code/', 3500)
                     .then(function (text) {
                         var code = String(text).trim().toUpperCase();
-                        if (/^[A-Z]{2}$/.test(code)) return code;
+                        if (/^[A-Z]{2}$/.test(code)) return remember(code);
                         throw new Error('no country');
                     });
             });

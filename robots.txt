@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://idiomaswebespanol.github.io/hub/sitemap.xml

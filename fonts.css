@@ -1,0 +1,44 @@
+/* ============================================================
+   Idiomas Web · Fuentes autoalojadas (subset latin, WOFF2)
+   Fraunces, Space Grotesk, IBM Plex Mono — SIL Open Font License
+   ============================================================ */
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("assets/fonts/fraunces-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("assets/fonts/fraunces-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/fonts/spacegrotesk.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/plexmono-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("assets/fonts/plexmono-600.woff2") format("woff2");
+}

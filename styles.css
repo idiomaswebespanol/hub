@@ -3,6 +3,8 @@
    Estética link-in-bio · Paleta editorial cálida
    ============================================================ */
 
+.svg-sprite { display: none; }
+
 :root {
     /* Warm Editorial Palette (Light / Paper Mode) */
     --paper: #F5EEDF;
